@@ -1,0 +1,91 @@
+/* Settings and Connect Tein (fork file, D37, AK52): Resolve's Project Settings look in the theme tokens. tein-ui.js loads it on
+   the first open, so the editor start never fetches it. Flat surfaces, low-contrast borders, 13 px type, grey labels right-aligned. */
+.tn-p { color-scheme: inherit; background: var(--t-panel, #28292e); color: var(--t-ink, #ececee); border: 1px solid var(--t-line-strong, #8b8d96); border-radius: 8px;
+  font: 13px/1.45 system-ui, sans-serif; text-align: left; overflow: auto; overscroll-behavior: contain; width: min(440px, calc(100vw - 24px)); padding: 0 16px 16px; }
+.tn-p * { box-sizing: border-box; }
+/* the shadow and the orange X of the floating windows (windows-ui.js sets them in the editor; here for the start screen too) */
+.tn-p { box-shadow: var(--fw-sh, 0 24px 64px rgb(0 0 0 / .45)); }
+.tn-p .fw-x { display: inline-grid; place-items: center; flex: none; width: 26px; height: 26px; padding: 0; margin-left: auto; border: 0; border-radius: 6px; background: var(--fw-x, #ff8a3c); color: var(--fw-x-ink, #1a0d02); font: 700 19px/1 system-ui, sans-serif; cursor: pointer; }
+.tn-p .fw-x:hover { background: var(--fw-x-hi, #ffa35f); }
+.tn-p .hd { display: flex; align-items: center; gap: 8px; margin: 0 -16px 10px; padding: 7px 10px 7px 16px; border-bottom: 1px solid var(--t-line, #38393f); }
+.tn-p h3 { flex: 1; margin: 0; font: 600 14px/1.2 system-ui, sans-serif; }
+.tn-p h4 { margin: 14px 0 6px; font: 600 13px/1.2 system-ui, sans-serif; color: var(--t-ink, #ececee); }
+.tn-p p { margin: 2px 0 6px; color: var(--t-muted, #b4b6be); }
+.tn-p p b, .tn-p .sv { color: var(--t-ink, #ececee); }
+.tn-p a { color: var(--t-accent-text, #9cc3ff); }
+.tn-p code { font: 12px ui-monospace, Consolas, monospace; color: var(--t-ink, #ececee); }
+.tn-p .m { color: var(--t-muted, #b4b6be); font-size: 12.5px; }
+.tn-p .r { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tn-p .r > * { flex: none; }
+/* flat buttons and fields */
+.tn-p button, .tn-p a.lk { display: inline-flex; align-items: center; height: 24px; padding: 0 12px; border: 1px solid var(--t-line-strong, #8b8d96); border-radius: 3px; background: var(--t-soft, #303137);
+  color: var(--t-ink, #ececee); font: 500 13px/1 system-ui, sans-serif; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.tn-p button:hover, .tn-p a.lk:hover { background: var(--t-hover, #ffffff14); }
+.tn-p button:focus-visible, .tn-p a:focus-visible { outline: 2px solid var(--t-focus, #7fb6ff); outline-offset: 1px; }
+.tn-p button.blue { background: var(--t-accent, #2f66d8); border-color: var(--t-accent, #2f66d8); color: var(--t-accent-ink, #fff); }
+.tn-p button.blue:hover { filter: brightness(1.1); }
+.tn-p button.red { border-color: var(--t-err, #ffb4b1); color: var(--t-err, #ffb4b1); background: transparent; }
+/* fields, dropdowns, checkboxes: the form rules in theme.css (D47, round 7) */
+.tn-p input[type=password] { width: 100%; max-width: 440px; }
+.tn-p select { min-width: 220px; cursor: pointer; }
+.tn-p .ck { display: inline-flex; align-items: center; gap: 2px; cursor: pointer; }
+.tn-p .code { margin: 0 0 6px; padding: 8px 10px; max-height: 130px; overflow: auto; white-space: pre-wrap; word-break: break-all; border: 1px solid var(--t-line, #38393f); border-radius: 4px;
+  background: var(--t-well, #18191c); color: var(--t-ink, #ececee); font: 12px/1.45 ui-monospace, Consolas, monospace; }
+.tn-p .st { display: inline-flex; align-items: center; gap: 8px; }
+.tn-p .st::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--t-faint, #8a8c95); }
+.tn-p .st.ok::before { background: var(--t-ok, #8ff0b2); }
+.tn-p .st.bad::before { background: var(--t-err, #ffb4b1); }
+.tn-p .tagk { margin-left: 8px; padding: 1px 6px; border: 1px solid var(--t-line-strong, #8b8d96); border-radius: 3px; color: var(--t-muted, #b4b6be); font: 500 10.5px/1.4 ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; vertical-align: 1px; }
+/* the segmented tabs (Endpoint, Claude Code, Desktop): a view switch, not a stored choice, so tabs and not radios */
+.tn-p .seg { display: inline-flex; border: 1px solid var(--t-line-strong, #8b8d96); border-radius: 3px; overflow: hidden; }
+.tn-p .seg button { border: 0; border-radius: 0; background: transparent; color: var(--t-muted, #b4b6be); }
+.tn-p .seg button + button { border-left: 1px solid var(--t-line, #38393f); }
+.tn-p .seg button.on { background: var(--t-accent, #2f66d8); color: var(--t-accent-ink, #fff); }
+
+/* --- the Settings window: head, categories | boxes, foot */
+#tnSetPanel { flex-direction: column; width: min(860px, calc(100vw - 24px)); height: min(640px, calc(100vh - 24px)); padding: 0; overflow: hidden; }
+#tnSetPanel .hd { flex: none; margin: 0; }
+#tnSetPanel .sx { flex: 1; display: flex; min-height: 0; }
+#tnSetPanel .snav { flex: none; width: 176px; padding: 8px 0; overflow: auto; background: var(--t-well, #18191c); border-right: 1px solid var(--t-line, #38393f); }
+#tnSetPanel .snav button { display: flex; width: 100%; height: 30px; padding: 0 18px; border: 0; border-radius: 0; background: transparent; color: var(--t-muted, #b4b6be); font-weight: 500; }
+#tnSetPanel .snav button:hover { background: var(--t-hover, #ffffff14); color: var(--t-ink, #ececee); }
+#tnSetPanel .snav button[aria-selected=true] { background: var(--t-soft, #303137); color: var(--t-ink, #ececee); font-weight: 600; box-shadow: inset 3px 0 0 var(--t-accent, #2f66d8); }
+#tnSetPanel .snav button:focus-visible { outline-offset: -2px; }
+#tnSetPanel .spane { flex: 1; min-width: 0; overflow: auto; padding: 14px 16px 6px; }
+/* round 7 (D50): Resolve's Master Settings: the heading above its box, the rows in it (.bx, theme.css) */
+#tnSetPanel .sg { margin: 0 0 12px; }
+#tnSetPanel .sg h4 { margin: 0 0 6px; padding: 0; border: 0; background: none; }
+#tnSetPanel .sr { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 14px; align-items: baseline; padding: 2px 0; }
+#tnSetPanel .sl { text-align: right; color: var(--label, #b4b6be); line-height: 26px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#tnSetPanel .sv { min-width: 0; line-height: 26px; }
+#tnSetPanel .sv p { line-height: 1.45; margin: 4px 0; }
+#tnSetPanel .sv .code, #tnSetPanel .sv .r { line-height: 1.45; }
+#tnSetPanel .sv .code { margin-top: 2px; }
+#tnSetPanel .sf { flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--t-line, #38393f); }
+#tnSetPanel .sf .m { flex: 1; min-width: 0; }
+#tnSetPanel .sf button { min-width: 84px; justify-content: center; }
+@media (max-width: 700px) { #tnSetPanel .snav { width: 120px; } #tnSetPanel .sr { grid-template-columns: 1fr; } #tnSetPanel .sl { text-align: left; line-height: 1.3; } }
+
+/* --- Video platforms (fork.8, D74 to D79): one box per platform, the LOCAL heading, the H3 parts list */
+.tn-p input[type=text] { width: 100%; max-width: 440px; }
+.tn-p .m.err { color: var(--t-err, #ffb4b1); font-weight: 600; }
+#tnSetPanel .lochd { margin: 18px 0 8px; padding-top: 10px; border-top: 1px solid var(--t-line, #38393f); color: var(--label, #b4b6be); font: 600 11px/1.2 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+#tnSetPanel .mods { margin: 2px 0; padding: 0; list-style: none; line-height: 1.5; }
+#tnSetPanel .mods li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 0 8px; align-items: baseline; }
+#tnSetPanel .mods b { font-weight: 600; }
+#tnSetPanel .mods .ok { color: var(--t-ink, #ececee); } #tnSetPanel .mods .bad { color: var(--t-err, #ffb4b1); }   /* the word carries it; green text is under 4.5:1 in Light */
+#tnSetPanel .mods code { word-break: break-all; }
+
+/* --- fork (D138): the affiliate line of a platform (links.js); the tag .aff-k comes with it */
+/* fork (D139): the Tein box is the default platform: orange frame, a slightly lighter field, the DEFAULT tag in orange */
+#tnSetPanel .sg.dflt > .bx { border: 1px solid var(--fw-x, #ff8a3c); background: color-mix(in srgb, var(--fw-x, #ff8a3c) 7%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--fw-x, #ff8a3c) 25%, transparent); }
+#tnSetPanel .tagk.dflt { border-color: var(--fw-x, #ff8a3c); color: var(--t-ink, #ececee); }   /* orange text on the tinted box fell to 4.06:1 in Sepia */
+#tnSetPanel .sv p.dflt-n { margin: 0; }
+/* fork (D144): Sirio's picture fills the free left part of the label column beside Status, Price and Key; a click opens his card */
+#tnSetPanel .dflt-who { position: relative; }
+#tnSetPanel .sirio-av { position: absolute; left: 0; top: 4px; z-index: 1; width: 96px; height: 96px; padding: 0; border: 1px solid var(--fw-x, #ff8a3c); border-radius: 8px; overflow: hidden; background: #f5c518; cursor: pointer; box-shadow: 0 4px 14px rgb(0 0 0 / .35); transition: transform .15s, box-shadow .15s; }
+#tnSetPanel .sirio-av img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#tnSetPanel .sirio-av:hover { transform: translateY(-2px) rotate(-1.5deg); box-shadow: 0 8px 22px rgb(0 0 0 / .45), 0 0 0 2px color-mix(in srgb, #f5c518 55%, transparent); background: #f5c518; }
+#tnSetPanel .sirio-av:focus-visible { outline: 2px solid var(--t-focus, #7fb6ff); outline-offset: 2px; }
+@media (max-width: 700px) { #tnSetPanel .sirio-av { position: static; width: 64px; height: 64px; margin: 4px 0 6px; } }
+#tnSetPanel .sv p.aff { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--t-line, #38393f); }

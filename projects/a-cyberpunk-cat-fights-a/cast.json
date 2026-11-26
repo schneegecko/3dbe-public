@@ -1,0 +1,31 @@
+[
+ {
+  "name": "Cat",
+  "kind": "animal",
+  "look": "large calico cyber cat, white chest and paws with black and ginger patches, one hazel eye, a round glowing cyan cybernetic implant over its left eye, a robotic metal right foreleg with steel claws, a small antenna and coiled cables on its back, dark collar with a small square tag",
+  "picture": "cast-pictures/cat-10fce8cf.jpg",
+  "pill": "green",
+  "pillHex": "#3ccf6e"
+ },
+ {
+  "name": "Gunman",
+  "kind": "person",
+  "look": "man in his thirties, tall and lean, short tousled black hair, light stubble, tired watchful eyes, no sunglasses",
+  "pill": "orange",
+  "pillHex": "#ff8a1f",
+  "pose": "standing in the street, pistol held low in his right hand",
+  "poseBy": "you",
+  "clothing": "rumpled charcoal two-piece suit, white shirt with open collar, no tie, scuffed brown leather shoes"
+ },
+ {
+  "name": "Bullet",
+  "kind": "object",
+  "look": "single brass pistol bullet with a thin glowing copper tracer streak behind it",
+  "cue": "in the air"
+ },
+ {
+  "name": "Pistol",
+  "kind": "object",
+  "look": "compact matte black pistol with a thin glowing cyan light strip along the slide"
+ }
+]

@@ -1,0 +1,63 @@
+/* Themes for the start screen, the build view, the library and the generations page (fork file, ADR 0003). theme-ui.js loads it
+   with theme.css everywhere but the editor, which never shows these (D27 budget). Tokens: theme.css. */
+
+/* --- start screen (start.js #st) */
+html[data-theme] #st { background-color: var(--t-bg); color: var(--t-ink); --st-bg: var(--t-bg); --st-acc: var(--t-primary); --line: var(--t-line); --line2: var(--t-line-strong); --muted: var(--t-muted); --panel: var(--t-panel); }
+html[data-theme] #st .tag, html[data-theme] #st .stt, html[data-theme] #st button.quiet, html[data-theme] #st .lib .libh { color: var(--t-ink-2); }
+html[data-theme] #st textarea, html[data-theme] #st input[type=text], html[data-theme] #st .copy pre { background: var(--t-well); color: var(--t-ink); }
+html[data-theme] #st textarea:focus, html[data-theme] #st input[type=text]:focus { border-color: var(--t-focus); }
+html[data-theme] #st ::placeholder { color: var(--t-faint); }
+html[data-theme] #st button { color: var(--t-ink); }
+html[data-theme] #st button:hover { background: var(--t-hover); border-color: var(--t-line-strong); }
+html[data-theme] #st button.pri { background: var(--t-primary); border-color: var(--t-primary); color: var(--t-primary-ink); }
+html[data-theme] #st button.pri:hover { background: var(--t-ink-2); border-color: var(--t-ink-2); }
+html[data-theme] #st button.pri#stOpenBuilt:disabled { background: transparent; border-color: var(--t-line-strong); color: var(--t-faint); }
+html[data-theme] #st .chips button.on { background: var(--t-primary); border-color: var(--t-primary); color: var(--t-primary-ink); }
+html[data-theme] #st .err { color: var(--t-err); }
+html[data-theme] #st .thumb, html[data-theme] #st .tile img, html[data-theme] #st .tile .ph { background: var(--t-well); }
+html[data-theme] #st .tile .ph { color: var(--t-faint); }
+html[data-theme] #st .foot { color: var(--t-muted); }
+html[data-theme] #st .spin { border-color: var(--t-line-strong); border-top-color: var(--t-ink); }
+html[data-theme] #st .spin.ok { background: var(--t-ok); }
+html[data-theme] #st a.back:hover { color: var(--t-ink); }
+html[data-theme] #st .libf code { background: var(--t-well); color: var(--t-ink-2); }
+html[data-theme] #st .gnr .mini:hover { border-color: var(--t-line-strong); }
+html[data-theme] #st .top { background: transparent; border: 0; align-items: center; }
+
+/* --- build view (build.js .bv) */
+html[data-theme] .bv { color: var(--t-ink); --line: var(--t-line); --line2: var(--t-line-strong); --muted: var(--t-muted); --faint: var(--t-faint); --panel: var(--t-panel); --soft: var(--t-soft); --signal: var(--t-accent); }
+html[data-theme] .bv .how, html[data-theme] .bv .note, html[data-theme] .bv .stp.done, html[data-theme] .bv .copy pre { color: var(--t-ink-2); }
+html[data-theme] .bv .how b, html[data-theme] .bv .meta b, html[data-theme] .bv .stp.now, html[data-theme] .bv details summary:hover { color: var(--t-ink); }
+html[data-theme] .bv .copy pre { background: var(--t-well); }
+html[data-theme] .bv button { color: var(--t-ink); }
+html[data-theme] .bv button:hover { background: var(--t-hover); border-color: var(--t-line-strong); }
+html[data-theme] .bv button.pri { background: var(--t-primary); border-color: var(--t-primary); color: var(--t-primary-ink); }
+html[data-theme] .bv .bar i { background: var(--t-ink); }
+html[data-theme] .bv .stp.done i { background: var(--t-primary); border-color: var(--t-primary); color: var(--t-primary-ink); }
+html[data-theme] .bv .note.warn { border-color: var(--t-warn); color: var(--t-warn); }
+
+/* --- generations (generations.js .gn) */
+html[data-theme] .gn { color: var(--t-ink); --line: var(--t-line); --line2: var(--t-line-strong); --muted: var(--t-muted); --faint: var(--t-faint); --panel: var(--t-panel); --soft: var(--t-soft); --signal: var(--t-accent); }
+html[data-theme] .gn button, html[data-theme] .gn select, html[data-theme] .gn a.btn { color: var(--t-ink); }
+html[data-theme] .gn select { background: var(--t-well); }
+html[data-theme] .gn button:hover, html[data-theme] .gn select:hover, html[data-theme] .gn a.btn:hover { background: var(--t-hover); border-color: var(--t-line-strong); }
+html[data-theme] .gn button.pri { background: var(--t-primary); border-color: var(--t-primary); color: var(--t-primary-ink); }
+html[data-theme] .gn .err { color: var(--t-err); }
+html[data-theme] .gn .st.ok i { background: var(--t-ok); }
+html[data-theme] .gn .st.bad i { background: var(--t-err); }
+
+html[data-theme] #st .libc:hover { background: var(--t-hover); }
+html[data-theme] #st .libc:focus-visible { outline-color: var(--t-focus); }
+html[data-theme] #st .libc .acts a { color: var(--t-ink-2); }
+html[data-theme] #libM .box { background: var(--t-panel); border-color: var(--t-line-strong); color: var(--t-ink); box-shadow: 0 24px 70px rgba(0, 0, 0, .35); }
+html[data-theme] #libM .kk, html[data-theme] #libM .use b { color: var(--t-muted); }
+html[data-theme] #libM p { color: var(--t-ink-2); }
+html[data-theme] #libM .use { color: var(--t-ink); }
+html[data-theme] #libM .nav { color: var(--t-faint); }
+html[data-theme] #libM pre { background: var(--t-well); border-color: var(--t-line); color: var(--t-ink-2); }
+html[data-theme] #libM button, html[data-theme] #libM a.btn { color: var(--t-ink); border-color: var(--t-line-strong); }
+html[data-theme] #libM button:hover, html[data-theme] #libM a.btn:hover { background: var(--t-hover); }
+html[data-theme] #libM button.pri { background: var(--t-primary); border-color: var(--t-primary); color: var(--t-primary-ink); }
+html[data-theme] #libM .ok { color: var(--t-ok); }
+
+html[data-theme="nebula"] #st button.pri, html[data-theme="nebula"] .bv button.pri, html[data-theme="nebula"] .gn button.pri { box-shadow: 0 0 18px rgba(255, 150, 50, .45); }

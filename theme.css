@@ -1,0 +1,277 @@
+/* Themes (fork file, ADR 0003): tokens per theme, then upstream's colours mapped; html[data-theme] outranks upstream's rules.
+   Loaded by theme-ui.js, never on the render page (ADR 0005). Tokens tested: text 4.5:1, controls and focus 3:1. */
+
+/* --- tokens */
+/* Nebula (default): midnight blue, dot grid, soft glows behind the chrome (mockup C); job colours for labels and edges */
+html[data-theme="nebula"] {
+  --t-bg: #0b1020; --t-panel: #121829; --t-well: #0a0e1a; --t-soft: #182036; --t-hover: #ffffff14;
+  --t-line: #243052; --t-line-strong: #6f7ca3;
+  --t-ink: #eef1fa; --t-ink-2: #dde2f0; --t-muted: #aab3cc; --t-faint: #7f89a6;
+  --t-accent: #2f66d8; --t-accent-ink: #ffffff; --t-accent-text: #9dc0ff; --t-focus: #8ab4ff;
+  --t-primary: #ff9a3c; --t-primary-ink: #1a0d02;
+  --t-ok: #7fe8b0; --t-err: #ff9d9a; --t-warn: #ffc96b; --t-paid: #ffb25a;
+  --t-job-cam: #6aa8ff; --t-job-time: #4fd1b5; --t-job-look: #b18cff; --t-job-paid: #ff9a3c;
+  --t-rec: #ff4d4f; --t-key: #ffcc33; --t-key-edge: #ffcc33;
+  --f-bg: #04060e; --box-bg: rgb(160 175 255 / .07);
+  color-scheme: dark;
+}
+/* Resolve grey (id kept from the old grey): flat graphite, orange only for paid (mockup A) */
+html[data-theme="grey"] {
+  --t-bg: #1f2024; --t-panel: #28292e; --t-well: #18191c; --t-soft: #303137; --t-hover: #ffffff14;
+  --t-line: #38393f; --t-line-strong: #8b8d96;
+  --t-ink: #ececee; --t-ink-2: #dcdde1; --t-muted: #b4b6be; --t-faint: #8a8c95;
+  --t-accent: #2f66d8; --t-accent-ink: #ffffff; --t-accent-text: #9cc3ff; --t-focus: #7fb6ff;
+  --t-primary: #ff9a3c; --t-primary-ink: #1a0d02;
+  --t-ok: #8ff0b2; --t-err: #ffb4b1; --t-warn: #ffd88a; --t-paid: #ffc27a;
+  --t-rec: #ff4d4f; --t-key: #ffcc33; --t-key-edge: #ffcc33;
+  --f-bg: #161719;
+  color-scheme: dark;
+}
+html[data-theme="black"] {
+  --t-bg: #000000; --t-panel: #121212; --t-well: #1c1c1c; --t-soft: #1a1a1a; --t-hover: #ffffff17;
+  --t-line: #2a2a2a; --t-line-strong: #6e6e6e;
+  --t-ink: #ffffff; --t-ink-2: #e0e0e0; --t-muted: #a6a6a6; --t-faint: #6e6e6e;
+  --t-accent: #1473e6; --t-accent-ink: #ffffff; --t-accent-text: #7fb6ff; --t-focus: #7fb6ff;
+  --t-primary: #ffffff; --t-primary-ink: #000000;
+  --t-ok: #6fe09a; --t-err: #ff8d8b; --t-warn: #f0b23c; --t-paid: #f0b23c;
+  --t-rec: #ff3b30; --t-key: #ffcc33; --t-key-edge: #ffcc33;
+  --f-bg: #000; --f-edge: #7a7a7a; --box-bg: rgb(255 255 255 / .09);
+  color-scheme: dark;
+}
+html[data-theme="light"] {
+  --t-bg: #ffffff; --t-panel: #f3f3f3; --t-well: #ffffff; --t-soft: #e8e8e8; --t-hover: #0000000f;
+  --t-line: #d6d6d6; --t-line-strong: #767676;
+  --t-ink: #000000; --t-ink-2: #1f1f1f; --t-muted: #505050; --t-faint: #8a8a8a;
+  --t-accent: #0d66d0; --t-accent-ink: #ffffff; --t-accent-text: #0b5cbd; --t-focus: #0d66d0;
+  --t-primary: #000000; --t-primary-ink: #ffffff;
+  --t-ok: #1a7f3c; --t-err: #c62828; --t-warn: #8a5a00; --t-paid: #8a5a00;
+  --t-rec: #d11a2a; --t-key: #ffcc33; --t-key-edge: #6b4f00;
+  --f-bg: #d6dae1; --f-border: #b9bec8; --box-bg: rgb(20 30 50 / .035);
+  color-scheme: light;
+}
+html[data-theme="sepia"] {
+  --t-bg: #f5ecd9; --t-panel: #ebdfc4; --t-well: #fffaf0; --t-soft: #e3d4b3; --t-hover: #5c42201a;
+  --t-line: #d6c8a8; --t-line-strong: #7d6e50;
+  --t-ink: #1b1a17; --t-ink-2: #2c2924; --t-muted: #5c5546; --t-faint: #8f8570;
+  --t-accent: #e58a1f; --t-accent-ink: #1a0d02; --t-accent-text: #7a4405; --t-focus: #8a4d06;
+  --t-primary: #1b1a17; --t-primary-ink: #fffaf0;
+  --t-ok: #2f6b2f; --t-err: #a8321f; --t-warn: #7a4405; --t-paid: #7a4405;
+  --t-rec: #b3261e; --t-key: #f2b51c; --t-key-edge: #5c3b00;
+  --f-bg: #d8c7a2; --f-border: #c2ae84; --f-edge: #6b5c40; --box-bg: rgb(92 66 32 / .05);
+  color-scheme: light;
+}
+
+/* --- switcher, toast (ours) */
+#thToast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 2147483000; padding: 6px 14px; border-radius: 8px;
+  background: var(--t-primary); color: var(--t-primary-ink); font: 600 13px/1.3 'Space Grotesk', system-ui, sans-serif; opacity: 0; transition: opacity .2s; pointer-events: none; }
+#thToast.on { opacity: 1; }
+
+/* --- states and the helper banner (state-ui.js, AK11) */
+#stBanner { position: fixed; left: 50%; bottom: 64px; transform: translateX(-50%); z-index: 2147482000; display: flex; align-items: center; gap: 10px;
+  max-width: min(760px, calc(100vw - 32px)); padding: 8px 8px 8px 14px; border-radius: 8px; border: 1px solid var(--t-err);
+  background: var(--t-panel); color: var(--t-ink); font: 500 13px/1.4 system-ui, sans-serif; box-shadow: 0 8px 30px #0006; }
+#stBanner[hidden] { display: none; }
+#stBanner .st-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--t-err); flex: none; }
+#stBanner code { font: 12px ui-monospace, monospace; background: var(--t-soft); color: var(--t-ink); padding: 1px 5px; border-radius: 4px; }
+#stBanner button { flex: none; border: 0; background: transparent; color: var(--t-accent-text); font: 600 13px/1 system-ui, sans-serif; padding: 7px 12px; border-radius: 6px; cursor: pointer; }
+#stBanner button:hover { background: var(--t-hover); }
+#stBanner button:focus-visible { outline: 2px solid var(--t-focus); outline-offset: 1px; }
+#stBanner button:disabled { cursor: progress; }
+.st-msg { margin: 10px 0; padding: 10px 12px; border-radius: 6px; border: 1px solid var(--t-line); background: var(--t-panel); color: var(--t-muted); font: 13px/1.45 system-ui, sans-serif; }
+.st-msg::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; vertical-align: 0; }
+.st-msg.st-empty::before { display: none; }
+.st-msg.st-error { color: var(--t-ink); border-color: var(--t-err); }
+.st-msg.st-error::before { background: var(--t-err); }
+.st-msg.st-loading::before { width: 9px; height: 9px; border: 2px solid var(--t-line-strong); border-top-color: transparent; vertical-align: -2px; animation: st-spin .8s linear infinite; }
+@keyframes st-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .st-msg.st-loading::before { animation: none; } }
+
+/* --- shortcut table in the help overlay (shortcuts.js, AK10) */
+#help .sc-tab { column-span: all; columns: 3 250px; column-gap: 28px; margin: 0 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--t-line); }
+#help .sc-g { font-weight: 700; color: var(--t-ink); margin: 8px 0 2px; break-after: avoid; }
+#help .sc-g:first-child { margin-top: 0; }
+#help .sc-row { display: flex; gap: 10px; align-items: baseline; break-inside: avoid; padding: 1px 0; }
+#help .sc-k { flex: 0 0 118px; }
+#help .sc-what { color: var(--t-ink-2); }
+#help .sc-row[hidden], #help .sc-g[hidden] { display: none; }
+/* filter field above the table (UX round 2) */
+#help .sc-find { column-span: all; margin: 0 40px 10px 0; }
+#help .sc-filter { width: min(340px, 100%); }   /* its look: the form rules above (D47) */
+/* theme button (D22): one dot, the five themes in a dropdown */
+html[data-theme] .th-sw { display: inline-flex; align-items: center; flex: none; }
+html[data-theme] .th-sw .th-btn, html[data-theme] .th-sw .th-btn:hover, html[data-theme] .th-sw .th-btn:active {
+  width: 30px; height: 30px; min-height: 0; min-width: 0; padding: 0; margin: 0; border: 0 !important; border-radius: 50% !important; background: transparent !important;
+  display: grid; place-items: center; cursor: pointer; transform: none; box-shadow: none; }   /* fork (D126): a plain round swatch, no box round it on any page */
+html[data-theme] .th-sw .th-btn:hover::before, html[data-theme] .th-sw .th-btn[aria-expanded="true"]::before { box-shadow: 0 0 0 2px var(--t-ink); }
+html[data-theme] .th-sw .th-btn::before { content: ''; width: 24px; height: 24px; border-radius: 50%; background: var(--sw); box-shadow: 0 0 0 1.5px var(--t-line-strong); transition: box-shadow .14s; }
+html[data-theme] .th-sw .th-btn:focus-visible { outline: 2px solid var(--t-focus); outline-offset: 2px; }
+html[data-theme] .th-menu { position: fixed; z-index: 9500; display: none; min-width: 170px; padding: 6px; box-sizing: border-box; background: var(--t-panel); border: 1px solid var(--t-line-strong); border-radius: 8px; box-shadow: 0 10px 34px rgba(0, 0, 0, .45); }
+html[data-theme] .th-menu.open { display: grid; gap: 2px; }
+html[data-theme] .th-menu .th-opt { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 10px; height: 30px; padding: 0 10px; border-radius: 6px; color: var(--t-ink); font: 500 13px/1 system-ui, sans-serif; cursor: pointer; }
+html[data-theme] .th-menu .th-opt:hover { background: var(--t-hover); }
+html[data-theme] .th-menu .th-opt:focus-visible { outline: 2px solid var(--t-focus); outline-offset: -2px; }
+html[data-theme] .th-menu .th-opt i { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--sw); box-shadow: inset 0 0 0 1px var(--t-line-strong); }
+html[data-theme] .th-menu .th-opt[aria-checked="true"] { font-weight: 700; }
+html[data-theme] .th-menu .th-opt[aria-checked="true"]::after { content: "\2713"; margin-left: auto; color: var(--t-accent-text); }
+
+/* --- back button (back.js .bk-b, every page) */
+html[data-theme] .bk-b { color: var(--t-ink); border-color: var(--t-line-strong); }
+html[data-theme] .bk-b:hover { background: var(--t-hover) !important; border-color: var(--t-line-strong) !important; }
+
+/* --- page chrome: build view, generations (#top) */
+html[data-theme], html[data-theme] body { background: var(--t-bg); color: var(--t-ink); }
+html[data-theme] .top { background: var(--t-panel); border-bottom-color: var(--t-line); }
+html[data-theme] .top a { color: var(--t-muted); }
+html[data-theme] .top a:hover, html[data-theme] .top b { color: var(--t-ink) !important; }
+html[data-theme] .top .sub { color: var(--t-muted); }
+
+/* --- editor chrome (editor.js, tokens --ed-*) */
+html[data-theme] {
+  --ed-bg: var(--t-bg); --ed-panel: var(--t-panel); --ed-soft: var(--t-soft); --ed-hover: var(--t-hover);
+  --ed-line: var(--t-line); --ed-line-strong: var(--t-line-strong); --ed-ink: var(--t-ink); --ed-muted: var(--t-muted); --ed-faint: var(--t-faint);
+  --ed-signal: var(--t-accent); --ed-accent-text: var(--t-accent-text); --ed-paid: var(--t-paid); --ed-ok: var(--t-ok); --ed-err: var(--t-err); --ed-primary: var(--t-primary); --ed-primary-ink: var(--t-primary-ink);
+}
+/* --- forms (D47 to D50, ADR 0012 round 7): Resolve's Master Settings everywhere; :is(body, #_) outranks upstream's ids */
+:root { --f-radius: 3px; --f-bg: var(--t-well); --f-border: var(--t-line); --f-text: var(--t-ink-2); --f-edge: var(--t-line-strong); --box-bg: rgb(255 255 255 / .04); --box-border: var(--t-line); --label: var(--t-muted); }
+:root :is(body, #_) :is(input:not([type=range], [type=checkbox], [type=radio], [type=file], [type=color]), select, textarea) { background-color: var(--f-bg); color: var(--f-text); border: 1px solid var(--f-border); border-radius: var(--f-radius); }
+:root :is(#ed, .fw, .tn-p) :is(input:not([type=range], [type=checkbox], [type=radio]), select) { box-sizing: border-box; height: 24px; padding: 0 6px; font: 13px/1.2 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+:root :is(body, #_) select { appearance: none; padding-right: 22px; background: var(--f-bg) no-repeat right 12px center / 5px 5px; background-position: right 12px center, right 7px center;
+  background-image: linear-gradient(45deg, #0000 38%, var(--label) 38% 62%, #0000 62%), linear-gradient(-45deg, #0000 38%, var(--label) 38% 62%, #0000 62%); }
+:root :is(body, #_) option { background: var(--f-bg); color: var(--f-text); }
+:root :is(body, #_) ::placeholder { color: var(--label); }
+:root :is(body, #_) :is(input, select, textarea):focus-visible { outline: 1px solid var(--t-focus); outline-offset: -1px; }
+:root :is(body, #_) :is(input, select, textarea):disabled, :root :is(#insp, .fw, .tn-p) button:disabled, :root .r:has(> :is(input, select):disabled) > label:first-child { opacity: .45; cursor: default; }
+:root :is(body, #_) :is(input[type=checkbox], [type=radio]) { appearance: none; display: inline-grid; place-items: center; flex: none; box-sizing: border-box; width: 14px; height: 14px; margin: 0 6px 0 0; padding: 0; vertical-align: -2px;
+  border: 1px solid var(--f-edge); border-radius: 2px; background: var(--f-bg); cursor: pointer; }
+:root :is(body, #_) [type=radio] { border-radius: 50%; }
+:root :is(body, #_) [type=checkbox]:checked::after { content: ''; width: 3px; height: 7px; margin-top: -2px; border: solid var(--f-text); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+:root :is(body, #_) [type=radio]:checked::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--f-text); }
+:root :is(#insp, .fw, .tn-p, .w-menu, .pop) button:not(.fw-x, .hx, .hx2, .lu-x, .lu-i, .lu-avb, .pill) { border-radius: var(--f-radius); }
+:root :is(body, #_) .pill { height: 26px; padding: 0 16px; border: 1px solid var(--f-edge); border-radius: 13px; background: var(--f-bg); color: var(--t-ink); font: 500 13px/1 system-ui, sans-serif; }
+:root :is(body, #_) .pill:hover:not(:disabled) { background: var(--t-soft); }
+.bh { margin: 12px 0 6px; font: 600 13px/1.3 system-ui, sans-serif; letter-spacing: 0; text-transform: none; color: var(--t-ink); }
+.bx { box-sizing: border-box; padding: 6px 10px; border: 1px solid var(--box-border); border-radius: 4px; background: var(--box-bg); }
+html[data-theme] #ed { color: var(--t-ink); }
+html[data-theme] #tb b, html[data-theme] #tm, html[data-theme] .r span.v, html[data-theme] #help kbd { color: var(--t-ink); }
+/* editor buttons are flat (ADR 0006); filled controls keep the accent */
+html[data-theme] button.on, html[data-theme] #ed .pop .seg3 button.on, html[data-theme] #mvP .seg button.on { color: var(--t-accent-ink); }
+html[data-theme] button.go, html[data-theme] .lab.act, html[data-theme] #inspTab, html[data-theme] #lCine { color: var(--t-accent-text); }
+html[data-theme] #toast { background: var(--t-primary); color: var(--t-primary-ink); }
+html[data-theme] #menu div:hover { background: var(--t-hover); color: var(--t-ink); }
+/* view tags and hints on a panel-coloured plate (the camera, director and plan tags keep upstream's) */
+html[data-theme] .view .tag, html[data-theme] .view .hint { background: color-mix(in srgb, var(--t-panel) 88%, transparent); color: var(--t-ink); }
+html[data-theme] .vmore { background: color-mix(in srgb, var(--t-panel) 88%, transparent) !important; color: var(--t-ink); }
+/* D61: one colour per view for its badge and its header button: fill, ink on the fill (4.5:1), icon on the header (3:1).
+   Sepia's 3D takes a blue (its accent is the orange of the final shot) */
+html[data-theme] { --v-3d: var(--t-accent); --v-3d-ink: var(--t-accent-ink); --v-3d-i: var(--t-accent-text); --v-plan: #19b3a6; --v-plan-ink: #001; --v-plan-i: #19b3a6; --v-cam: #f0a03a; --v-cam-ink: #000; --v-cam-i: #f0a03a; }
+html[data-theme="light"] { --v-plan-i: #0b7a70; --v-cam-i: #a35f00; }
+html[data-theme="sepia"] { --v-3d: #2c5aa0; --v-3d-ink: #fff; --v-3d-i: #2c5aa0; --v-plan-i: #0b6e66; --v-cam-i: #8a5200; }
+/* D66, D67, D70 (round 9): weak block tints, weaker than the tool row's groups. CAMERA AIDS in the camera colour, VIEW
+   blue-grey, the header's Scenes block violet (no other group uses it; Lucia's lavender lives in the tool row only).
+   --pb-p / --tb-p how much tint, --*-i the icon colour on the tint (3:1) */
+html[data-theme] { --pb-cam: var(--v-cam); --pb-view: #8ea6c6; --pb-p: 11%; --pb-cam-i: var(--v-cam-i); --pb-view-i: #a9bedb; --tb-scn: #a463ff; --tb-p: 15%; --tb-scn-i: #c3a2ff; }
+html[data-theme="nebula"] { --tb-scn: #b06cff; --tb-p: 17%; --pb-p: 20%; }
+html[data-theme="light"] { --pb-cam: #e0700a; --pb-view: #4f6f99; --pb-p: 18%; --pb-view-i: #3d5a80; --tb-scn: #7c3aed; --tb-p: 11%; --tb-scn-i: #6d28d9; }
+/* Sepia: a mix into its warm ground stays warm, so VIEW and the header block take their own pale cool plates */
+html[data-theme="sepia"] { --pb-view: #3e5f8c; --pb-p: 16%; --pb-view-i: #34506f; --pb-view-bg: #d6dadd; --tb-scn: #5b2a9e; --tb-p: 20%; --tb-scn-i: #5b2a9e; --tb-scn-bg: #ddd0e6; }
+html[data-theme] #vDir .tag { background: var(--v-3d); color: var(--v-3d-ink); }
+html[data-theme] #vTop .tag { background: var(--v-plan); color: var(--v-plan-ink); }
+html[data-theme] #vCam .tag { background: var(--v-cam); color: var(--v-cam-ink); }
+/* timeline: hues stay, the text follows the theme */
+html[data-theme] .nb, html[data-theme] .nb.pr, html[data-theme] .nb.cn, html[data-theme] #npop .sg.c:has(input:checked), html[data-theme] #npop .sg.p:has(input:checked) { color: var(--t-ink); }
+html[data-theme] #tracks[data-nt] #ntabs button { color: var(--t-muted); }
+html[data-theme] #tracks[data-nt=camera] #ntabs [data-tab=camera], html[data-theme] #tracks[data-nt=prompt] #ntabs [data-tab=prompt], html[data-theme] #tracks[data-nt=cine] #ntabs [data-tab=cine] { color: var(--t-ink); }
+html[data-theme] .kd.sel, html[data-theme] .kd.base.sel { background: var(--t-ink); }
+html[data-theme] .ct.sel, html[data-theme] .cj.sel { color: var(--t-ink); border-left-color: var(--t-ink); }
+html[data-theme] #kbox { border-color: var(--t-ink-2); background: var(--t-hover); }
+html[data-theme] .kd.multi { outline-color: var(--t-ink-2); }
+/* panels and menus */
+html[data-theme] #fixbar .pg { background: var(--t-hover); }
+html[data-theme] #apanel .tag { background: var(--t-soft); }
+html[data-theme] #apanel .hn em, html[data-theme] #apanel .ok { color: var(--t-ok); }
+html[data-theme] #tcard { background: var(--t-panel); border-color: var(--t-line-strong); color: var(--t-ink); }
+html[data-theme] #tcard p, html[data-theme] #tcard .tk { color: var(--t-muted); }
+html[data-theme] #tcard .td i { background: var(--t-line-strong); }
+html[data-theme] .pop, html[data-theme] #menu, html[data-theme] body.clean .vbar { box-shadow: 0 10px 34px rgba(0, 0, 0, .28) !important; }   /* floating windows: windows-ui.js (D31) */
+html[data-theme] #exMenu { background: var(--t-panel); border-color: var(--t-line-strong); color: var(--t-ink); }
+html[data-theme] #exMenu button { height: auto; }   /* D34: no 24 px height, so no title over its description */
+html[data-theme] #exMenu button:hover { background: var(--t-hover); }
+html[data-theme] #exMenu small, html[data-theme] #exMenu .h { color: var(--t-muted); }
+
+/* --- draft page (draft.js, tokens --d-*) */
+html[data-theme] #draft {
+  --d-bg: var(--t-bg); --d-panel: var(--t-panel); --d-panel2: var(--t-well); --d-line: var(--t-line); --d-line-strong: var(--t-line-strong);
+  --d-text: var(--t-ink); --d-muted: var(--t-muted); --d-accent: var(--t-accent); --d-accent-2: var(--t-accent); --d-accent-ink: var(--t-accent-ink);
+  --d-primary: var(--t-primary); --d-primary-ink: var(--t-primary-ink); --d-ok: var(--t-ok); --d-danger: var(--t-err);
+}
+html[data-theme] #draft button:hover, html[data-theme] #draft .x3:hover, html[data-theme] #dLb .lbdl:hover { background: var(--t-hover); border-color: var(--t-line-strong); }
+html[data-theme] #draft .chips button.in, html[data-theme] #draft .seg button.on, html[data-theme] #draft .blue { color: var(--t-accent-ink) !important; }
+html[data-theme] #draft .blue:hover { background: var(--t-accent) !important; border-color: var(--t-accent) !important; filter: brightness(1.1); }
+html[data-theme] #draft .pri:hover, html[data-theme] #draft .pay:hover { background: var(--t-ink-2) !important; }
+html[data-theme] #draft .accH:hover b { color: var(--t-ink); }
+html[data-theme] #draft .fine.warn { color: var(--t-warn); }
+html[data-theme] #draft .card.ok { border-color: var(--t-ok); }
+html[data-theme] #draft .msg { color: var(--t-ink-2); }
+html[data-theme] #draft .cmodes .cm.on { border-color: var(--t-accent); background: var(--t-hover); }
+html[data-theme] #draft .tdesc:empty::before, html[data-theme] #draft .auto { color: var(--t-faint); }
+html[data-theme] #draft .gslot { background: var(--t-well); }
+html[data-theme] #draft .pv .lab2 { color: #f4f4f6; }   
+html[data-theme] #dLb { background: var(--t-bg); }
+html[data-theme] #dToast { background: var(--t-panel); color: var(--t-ink); }
+
+/* --- dialogs: welcome, Tein panel, library (fixed colours upstream) */
+html[data-theme] #wl { color: var(--t-ink); }
+html[data-theme] #wl .cd { background: var(--t-panel); border-color: var(--t-line-strong); }
+html[data-theme] #wl .mk, html[data-theme] #wl .it span, html[data-theme] #wl p, html[data-theme] #wl .m, html[data-theme] #wl button.quiet, html[data-theme] #wl .fine { color: var(--t-muted); }
+html[data-theme] #wl .lead { color: var(--t-ink-2); }
+html[data-theme] #wl .mk .jn, html[data-theme] #wl a, html[data-theme] #wl button, html[data-theme] #wl code { color: var(--t-ink); border-color: var(--t-line-strong); }
+html[data-theme] #wl .mk .jn:hover, html[data-theme] #wl button:hover { background: var(--t-hover); border-color: var(--t-line-strong); }
+html[data-theme] #wl .ic, html[data-theme] #wl code { background: var(--t-soft); border-color: var(--t-line); }
+html[data-theme] #wl button.blue { background: var(--t-accent); border-color: var(--t-accent); color: var(--t-accent-ink); }
+html[data-theme] #wl .ok { color: var(--t-ok); border-color: var(--t-ok); }
+html[data-theme] #wl .bad, html[data-theme] #wl .m.err { color: var(--t-err); border-color: var(--t-err); }
+html[data-theme] #wl .warn { color: var(--t-warn); }
+html[data-theme] #wl b[style] { color: var(--t-ink) !important; }   /* the numbered steps set a light colour inline */
+
+html[data-theme] .tn-b { color: var(--t-ink); border-color: var(--t-line-strong); }
+html[data-theme] .tn-b:hover { background: var(--t-hover); border-color: var(--t-line-strong); }
+html[data-theme] .tn-b.blue, html[data-theme] .tn-b.blue:hover { background: var(--t-accent) !important; border-color: var(--t-accent) !important; color: var(--t-accent-ink) !important; }
+html[data-theme] .tn-b u { background: var(--t-ok); } html[data-theme] .tn-b u.off { background: var(--t-accent); } html[data-theme] .tn-b u.down { background: var(--t-faint); }
+/* --- editor canvases (AK5): the ruler is drawn for a dark ground and flipped in the light themes; the plan overlay is not
+   (its labels carry a halo); the speed graph draws for its own lane (D39, editor.js) */
+html[data-theme="light"] #ruler canvas { filter: invert(1) hue-rotate(180deg); }
+html[data-theme="sepia"] #ruler canvas { filter: invert(.94) hue-rotate(180deg) sepia(.35); }
+/* D39: the speed graph lane black on the dark grounds, white on the light ones */
+html[data-theme] #gtrk, html[data-theme] #tracks .lab.g { background: var(--tg-bg, #000); box-shadow: inset 0 0 0 1px var(--t-line-strong); }
+html[data-theme] #tracks .lab.g { border-radius: 6px 0 0 6px; padding-left: 6px; }
+/* D36: window shadows, a light halo where a dark one cannot show (windows-ui.js); light grounds: dark shadow, dim, darker X */
+html[data-theme] { --fw-x: #ff8a3c; --fw-x-ink: #1a0d02; --fw-x-hi: #ffa35f; /* D54, D58: the orange of the X, the fix box's Cancel, the transport */ --fw-sh: 0 0 0 1px rgb(255 255 255 / .2), 0 6px 14px rgb(0 0 0 / .55), 0 0 90px 22px rgb(205 210 222 / .32); }
+html[data-theme="nebula"] { --fw-sh: 0 0 0 1px rgb(170 190 255 / .3), 0 6px 14px rgb(0 0 0 / .6), 0 0 90px 22px rgb(120 150 255 / .44); }
+html[data-theme="black"] { --fw-sh: 0 0 0 1px rgb(255 255 255 / .22), 0 0 90px 22px rgb(255 255 255 / .3); }
+html[data-theme="light"], html[data-theme="sepia"] { --tg-bg: #fff; --fw-dim: rgb(30 26 20 / .2); --fw-x: #c2410c; --fw-x-ink: #fff; --fw-x-hi: #a8370a;
+  --fw-sh: 0 0 0 1px rgb(40 30 15 / .25), 0 10px 24px rgb(40 30 15 / .3), 0 0 90px 22px rgb(40 30 15 / .4); }
+/* D41: windows and menus stay transparent until their look is in (ui-skin.css, theme-ui.js uiSkin) */
+html:not(.ui-skin) :is(.fw:not(.fw-min), .tn-p, .pop.open, .w-menu) { opacity: 0; }
+html[data-theme] #vDir::after, html[data-theme] #vTop::after { color: color-mix(in srgb, var(--t-ink) 38%, transparent); }
+
+/* --- Nebula look: glows and dot grid as background images over the theme colour (the tests read the colour); never on
+   the 3D views; nothing animates */
+html[data-theme="nebula"] body, html[data-theme="nebula"] #st, html[data-theme="nebula"] .bv, html[data-theme="nebula"] .gn {
+  background-color: var(--t-bg);
+  background-image: radial-gradient(60% 55% at 92% 100%, rgba(255, 140, 40, .16), transparent 70%), radial-gradient(50% 50% at 12% 105%, rgba(150, 90, 255, .18), transparent 70%),
+    radial-gradient(55% 40% at 30% -10%, rgba(60, 120, 255, .16), transparent 70%), radial-gradient(circle, rgba(170, 190, 255, .3) 0 1.1px, transparent 1.6px);
+  background-size: auto, auto, auto, 22px 22px; background-attachment: fixed;
+}
+html[data-theme="nebula"] #tb { background-image: radial-gradient(40% 180% at 0% 0%, rgba(60, 120, 255, .16), transparent 70%), radial-gradient(30% 160% at 100% 0%, rgba(255, 140, 40, .12), transparent 70%); box-shadow: inset 0 -1px 0 rgba(255, 160, 70, .28); }
+/* D53: one dot grid on every work surface (inspector, scene panel, timeline with its lane heads and lanes), stronger than
+   round 6; fixed to the window, so the dots line up across the surfaces. Never on the 3D, plan and camera views, the ruler
+   or the speed graph (they draw their own ground) */
+html[data-theme="nebula"] { --t-dots: radial-gradient(circle, rgba(170, 190, 255, .18) 0 1.1px, transparent 1.6px); }
+html[data-theme="nebula"] #insp { background-image: radial-gradient(90% 45% at 100% 100%, rgba(150, 90, 255, .16), transparent 70%), var(--t-dots); background-size: auto, 22px 22px; background-attachment: scroll, fixed; box-shadow: inset 1px 0 0 rgba(160, 130, 255, .3); }
+html[data-theme="nebula"] #tl { background-image: radial-gradient(45% 120% at 100% 100%, rgba(255, 140, 40, .14), transparent 70%), radial-gradient(40% 120% at 0% 100%, rgba(150, 90, 255, .14), transparent 70%), var(--t-dots); background-size: auto, auto, 22px 22px; background-attachment: scroll, scroll, fixed; box-shadow: inset 0 1px 0 rgba(120, 140, 220, .25); }
+html[data-theme="nebula"] #tracks :is(.lab:not(.g), .trk:not(.g)) { background-image: var(--t-dots); background-size: 22px 22px; background-attachment: fixed; }
+/* paid primary: the editor's Generate glows on its text (ADR 0006); the pages' glow is in theme-pages.css */
+html[data-theme="nebula"] #ed .gen { text-shadow: 0 0 12px rgba(255, 150, 50, .55); }
+html[data-theme="nebula"] #ed #ph { box-shadow: 0 0 10px rgba(255, 90, 90, .7); }
+html[data-theme="nebula"] #ed #ph.hot { box-shadow: 0 0 12px rgba(255, 90, 90, .95), 0 0 26px rgba(255, 77, 77, .45); }   /* fork (D115): grab glow */
+

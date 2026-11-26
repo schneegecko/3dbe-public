@@ -1,0 +1,57 @@
+/* The timeline as an editing program (fork file, D117, spec docs/specs/spec-timeline-resolve.md). Loaded by timeline-edit.js after
+   the editor's first frame, never at the start and never on the render page. Colours come from the theme tokens (theme.css);
+   the fills of the blocks stay upstream's (set inline, white text on them in every theme). */
+
+/* --- the controls, in rows that are there already (no bar of their own: the views keep their height, AK45 of round 4) */
+/* the time code leads the tool row's readout; the readout itself stays information in the label colour (round 8, B5) */
+html[data-theme] #ed #toolStrip #tm { line-height: 20px; }
+html[data-theme] #ed #toolStrip #tm #tleTc { font: 600 16px/20px var(--ed-mono, ui-monospace, Menlo, Consolas, monospace); font-variant-numeric: tabular-nums; letter-spacing: .02em; color: var(--t-ink, #fff); vertical-align: -1px; }
+/* label cell of the ruler: "Time", the magnet, the zoom slider. D116's own words and × give way to the take readout below */
+#tracks.tle .lab .tle-tv { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; min-width: 0; }
+#tracks.tle .lab .twl, #tracks.tle .lab .twx { display: none !important; }
+html[data-theme] #ed #tracks #tleSnap { width: 20px; height: 18px; min-width: 0; min-height: 0; padding: 0; flex: none; border-radius: 3px; border: 1px solid transparent; background: transparent; box-shadow: none; color: var(--t-muted, #aab3cc); display: inline-grid; place-items: center; cursor: pointer; }
+html[data-theme] #ed #tracks #tleSnap svg { width: 13px; height: 13px; }
+html[data-theme] #ed #tracks #tleSnap:hover { background: var(--t-hover, #ffffff14); color: var(--t-ink, #fff); }
+html[data-theme] #ed #tracks #tleSnap.on { color: var(--t-accent-text, #9dc0ff); border-color: var(--t-accent, #2f66d8); background: color-mix(in srgb, var(--t-accent, #2f66d8) 22%, transparent); }
+#tracks #tleZoom { width: 62px; height: 12px; min-width: 0; margin: 0; padding: 0; flex: 0 1 62px; accent-color: var(--t-accent, #2f66d8); cursor: pointer; }
+/* label cell of Shots (two lines high): the take readout under "Shots + Cut" */
+#tracks.tle #lCut { flex-wrap: wrap; align-content: center; row-gap: 3px; }
+html[data-theme] #ed #tracks #tleTake { order: 9; flex: 0 1 auto; max-width: 100%; height: 16px; min-height: 0; min-width: 0; margin: 0; padding: 0 4px; border-radius: 3px; border: 1px solid var(--t-line, #243052); background: transparent; box-shadow: none; color: var(--t-ink-2, #dde2f0); font: 500 10px/14px var(--ed-mono, ui-monospace, Menlo, Consolas, monospace); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+html[data-theme] #ed #tracks #tleTake:hover { background: var(--t-hover, #ffffff14); color: var(--t-ink, #fff); }
+html[data-theme] #ed #tracks #tleTake.on { border-color: var(--t-accent, #2f66d8); background: color-mix(in srgb, var(--t-accent, #2f66d8) 22%, transparent); color: var(--t-ink, #fff); }
+html[data-theme] #ed #tracks #tleTake:focus-visible, html[data-theme] #ed #tracks #tleSnap:focus-visible, #tracks #tleZoom:focus-visible { outline: 2px solid var(--t-focus, #8ab4ff); outline-offset: 1px; }
+#tracks.tle .lab:has(+ .trk.gone) #tleTake { display: none; }   /* the Shots track folded away: its label is one line high */
+
+/* --- clips: one look on every block track */
+html[data-theme] #tracks.tle .sb, html[data-theme] #tracks.tle .nb, html[data-theme] #tracks.tle .shb { border-radius: 2px; }
+#tracks.tle .sb { text-overflow: ellipsis; cursor: grab; transition: filter .08s; }
+#tracks.tle .sb:hover, #tracks.tle .nb[data-id]:hover, #tracks.tle .shb:hover { filter: brightness(1.14); }
+#tracks.tle .nb[data-id] { cursor: grab; }
+#tracks.tle.tle-drag, #tracks.tle.tle-drag .sb, #tracks.tle.tle-drag .nb, #tracks.tle.tle-drag .shb { cursor: grabbing; }
+/* selected: a white line with the accent ring around it, readable on every fill and in every theme */
+html[data-theme] #tracks.tle .sb.sel, html[data-theme] #tracks.tle .nb.sel { border: 1px solid #fff; padding: 2px 6px; box-shadow: 0 0 0 2px var(--t-focus, #8ab4ff); z-index: 3; }
+html[data-theme] #tracks.tle .nb.sel { padding: 0 6px; }
+/* the grips: 6 px at each end, shown on hover and while that edge is under the pointer */
+#tracks.tle .sb i { width: 6px; cursor: ew-resize; }
+#tracks.tle .sb:hover i::after, #tracks.tle .nb[data-id]:hover::before, #tracks.tle .nb[data-id]:hover::after, #tracks.tle .shb:hover::before, #tracks.tle .shb:hover::after { content: ''; position: absolute; top: 3px; bottom: 3px; width: 2px; border-radius: 1px; background: rgba(255, 255, 255, .75); }
+#tracks.tle .sb i.l::after { left: 2px; } #tracks.tle .sb i.rr::after { right: 2px; }
+#tracks.tle .nb[data-id]:hover::before, #tracks.tle .shb:hover::before { left: 2px; } #tracks.tle .nb[data-id]:hover::after, #tracks.tle .shb:hover::after { right: 2px; }
+html[data-theme="light"] #tracks.tle .nb[data-id]:hover::before, html[data-theme="light"] #tracks.tle .nb[data-id]:hover::after, html[data-theme="sepia"] #tracks.tle .nb[data-id]:hover::before, html[data-theme="sepia"] #tracks.tle .nb[data-id]:hover::after { background: rgba(0, 0, 0, .6); }
+#tracks.tle .tle-el, #tracks.tle .tle-er { cursor: ew-resize !important; }
+
+/* --- shots as clips: a name and a length */
+#tracks.tle .shb { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 6px; }
+#tracks.tle .shb .tle-n { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+#tracks.tle .shb .tle-d { flex: none; opacity: .85; font: 500 10px var(--ed-mono, ui-monospace, Menlo, Consolas, monospace); font-variant-numeric: tabular-nums; }
+
+/* --- the take window on the Shots track and the dimmed outside */
+#tracks.tle .tle-wh { position: absolute; top: 26px; height: 19px; width: 7px; z-index: 4; cursor: ew-resize; box-sizing: border-box; background: var(--t-accent, #2f66d8); border: 1px solid var(--t-focus, #8ab4ff); }
+#tracks.tle .tle-wh.l { border-radius: 2px 0 0 2px; border-right: 0; } #tracks.tle .tle-wh.r { border-radius: 0 2px 2px 0; border-left: 0; }
+#tracks.tle .tle-wh.none { opacity: .45; } #tracks.tle .tle-wh:hover { opacity: 1; filter: brightness(1.25); }
+#tracks .tle-dim { position: absolute; bottom: 0; z-index: 3; display: none; pointer-events: none; background: color-mix(in srgb, var(--t-bg, #0b0b0e) 66%, transparent); }
+#tracks.tle #ntabs { z-index: 4; }   /* the note tabs are controls, not part of the take: never dimmed */
+
+/* --- while dragging: the snap line and the tooltip */
+#tleLine { position: absolute; top: 0; bottom: 0; width: 0; display: none; z-index: 4; pointer-events: none; border-left: 1px solid var(--t-ink, #fff); box-shadow: 0 0 5px var(--t-focus, #8ab4ff); }
+#tleTip { position: fixed; z-index: 10000; display: none; pointer-events: none; padding: 4px 8px; border-radius: 4px; white-space: nowrap; background: var(--t-panel, #121829); color: var(--t-ink, #fff); border: 1px solid var(--t-line-strong, #6f7ca3); box-shadow: 0 4px 14px rgba(0, 0, 0, .35); font: 500 11.5px/1.2 var(--ed-mono, ui-monospace, Menlo, Consolas, monospace); font-variant-numeric: tabular-nums; }
+#tleTip span { margin-right: 10px; } #tleTip span:last-child { margin-right: 0; } #tleTip i { font-style: normal; color: var(--t-muted, #aab3cc); margin-right: 4px; }

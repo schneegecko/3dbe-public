@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><script>try{document.documentElement.dataset.theme=localStorage.getItem('s3dbe-theme')||'nebula'}catch(e){document.documentElement.dataset.theme='nebula'}</script><link rel="stylesheet" href="theme.css?v=19" data-theme-css><link rel="stylesheet" href="theme-pages.css?v=19"><!-- fork: themes before the first paint (ADR 0003) --><title>Docs · 3DBE · 3D Blockout Editor</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="brand/favicon-16.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="docs.css?v=1"></head>
+<body class="dk"><div class="dk-top" id="top"></div><div class="dk-body"><nav class="dk-nav" id="nav" aria-label="Pages"></nav><main class="dk-main" id="main" tabindex="-1"></main><aside class="dk-toc" id="toc" aria-label="On this page"></aside></div><div class="dk-foot" id="foot"></div>
+<!-- fork (D137): the wiki, the changelog, the providers that are connected and the developer papers of this copy, read through the local helper (docs.mjs). No network beyond it. -->
+<script type="module">
+import { mountDocs } from './docs-ui.js';
+mountDocs({ top: document.getElementById('top'), nav: document.getElementById('nav'), main: document.getElementById('main'), toc: document.getElementById('toc'), foot: document.getElementById('foot') });
+</script></body></html>

@@ -1,0 +1,131 @@
+/* Windows and menus (fork file, UX round 6, D41 to D43, ADR 0012): one style system for every floating window and every
+   dropdown. The contract is three classes: .fw on a window (makeFloating sets it), .fw-hd on its head (makeFloating sets it),
+   .w-menu on a menu (the editor's .pop counts as one). The structure is Resolve's in every theme (a flat head band, section
+   bars, flat fields and dropdowns, checkboxes, plain items with separators); each theme gives only the skin, through the
+   --w-* tokens. theme-ui.js loads this file on the first pointer-down or key (window.uiSkin), never with the editor start
+   (D27); until it is in, theme.css keeps windows and menus transparent, so nothing shows unstyled. The frame and the head
+   win with !important over the windows' own (upstream) paint; geometry stays theirs. */
+
+/* --- tokens. Head and body are gradients between two stops (the tests read the stops); --w-hl is the line under the head */
+html[data-theme] {
+  --w-r: 10px; --w-edge: var(--t-line-strong); --w-medge: var(--t-line-strong); --w-line: var(--t-line); --w-hl: linear-gradient(var(--w-line), var(--w-line)); --w-glow: 0 0 0 0 transparent;
+  --w-head-a: var(--t-soft); --w-head-b: var(--t-soft); --w-body-a: var(--t-panel); --w-body-b: var(--t-panel); --w-body-x: none;
+  --w-nav: var(--t-well); --w-sec: var(--t-soft); --w-hov: var(--t-hover); --w-thumb: var(--t-line-strong); --w-msh: 0 12px 32px rgb(0 0 0 / .5);
+}
+/* Nebula: violet into blue with a glow; the page's orange only at the end of the line under the head */
+html[data-theme="nebula"] {
+  --w-edge: #7d74ff; --w-medge: #6a66e0; --w-line: #2c3566;
+  --w-head-a: #3d2c8f; --w-head-b: #1c3580; --w-body-a: #1a2142; --w-body-b: #0f1428; --w-hlh: 2px;
+  --w-body-x: radial-gradient(90% 55% at 100% 100%, rgb(150 90 255 / .13), transparent 70%), radial-gradient(70% 45% at 0% 0%, rgb(70 120 255 / .10), transparent 70%);
+  --w-hl: linear-gradient(90deg, #b18cff, #6a9bff 55%, #ff9a3c);
+  --w-nav: rgb(8 11 26 / .55); --w-sec: linear-gradient(90deg, rgb(140 115 255 / .22), rgb(90 130 255 / .07)); --w-hov: linear-gradient(90deg, rgb(140 115 255 / .36), rgb(90 140 255 / .18));
+  --w-thumb: #5a5fb8;
+  --w-glow: 0 0 0 1px rgb(175 150 255 / .32), 0 0 22px 2px rgb(125 105 255 / .42);
+  --w-msh: 0 0 0 1px rgb(175 150 255 / .25), 0 0 26px rgb(125 105 255 / .32), 0 14px 34px rgb(0 0 0 / .6);
+  --fw-sh: var(--w-glow), 0 6px 14px rgb(0 0 0 / .6), 0 0 90px 22px rgb(120 150 255 / .44);
+}
+html[data-theme="nebula"] :is(#luWin, #mvP, #apanel, #npop, #help, #spPop) .fw-hd button:not(.fw-x, .hx, .hx2, .lu-x, .lu-i, .lu-avb, [data-a=close]) { border-color: #a9b4e0; }   /* 3:1 on the lighter head */
+html[data-theme="nebula"] #luWin .lu-u .lu-b { background-image: linear-gradient(100deg, rgb(120 95 255 / .34), rgb(70 110 240 / .2)); }
+/* Resolve: flat graphite, the head band darker than the body; no gradient, no glow */
+html[data-theme="grey"] { --w-head-a: #1d1e22; --w-head-b: #1d1e22; --w-body-a: #28292e; --w-body-b: #28292e; --w-line: #3a3b41; --w-nav: #1d1e22; --w-sec: #313237; --w-hov: #3b3c43; --w-thumb: #5c5e66; }
+/* Black: graphite into black, a faint white line under the head */
+html[data-theme="black"] {
+  --w-head-a: #222222; --w-head-b: #121212; --w-body-a: #161616; --w-body-b: #090909; --w-line: #2c2c2c;
+  --w-hl: linear-gradient(90deg, rgb(255 255 255 / .06), rgb(255 255 255 / .34) 50%, rgb(255 255 255 / .06)); --w-nav: #050505; --w-sec: linear-gradient(90deg, #232323, #151515); --w-hov: #262626; --w-thumb: #4a4a4a;
+}
+/* Light: white into a cool grey-blue, a blue line under the head */
+html[data-theme="light"] {
+  --w-head-a: #fbfcfe; --w-head-b: #e3e9f3; --w-body-a: #ffffff; --w-body-b: #f0f2f7; --w-line: #d5dae3;
+  --w-hl: linear-gradient(90deg, rgb(13 102 208 / .2), rgb(13 102 208 / .85) 50%, rgb(13 102 208 / .2)); --w-nav: #eef1f6; --w-sec: linear-gradient(90deg, #e4eaf4, #f3f5f9); --w-hov: #e1e8f4; --w-thumb: #a9b0bc;
+  --w-msh: 0 12px 30px rgb(30 40 60 / .22);
+}
+/* Sepia: paper into warm sand, the Faderline orange under the head */
+html[data-theme="sepia"] {
+  --w-head-a: #f5e8ca; --w-head-b: #e6d2a4; --w-body-a: #fbf4e3; --w-body-b: #efe3c7; --w-line: #d8c8a4;
+  --w-hl: linear-gradient(90deg, rgb(229 138 31 / .25), #e58a1f 50%, rgb(229 138 31 / .25)); --w-nav: #f1e6cc; --w-sec: linear-gradient(90deg, #e8d8b3, #f3e9d2); --w-hov: #e9dab8; --w-thumb: #b9a57e;
+  --w-msh: 0 12px 30px rgb(40 30 15 / .25);
+}
+
+/* --- the window: every floating window, and Settings / Connect Tein on the start screen (not floating there) */
+html[data-theme] :is(.fw, .tn-p) {
+  background-color: var(--w-body-b) !important; background-image: var(--w-body-x), linear-gradient(180deg, var(--w-body-a), var(--w-body-b)) !important;
+  border: 1px solid var(--w-edge) !important; border-radius: var(--w-r) !important; color: var(--t-ink);
+}
+html[data-theme] .tn-p:not(.fw) { box-shadow: var(--fw-sh); }/* the head: a flat band (Resolve) in the theme's gradient, the line under it; 13 px semibold */
+html[data-theme] :is(.fw-hd, .tn-p > .hd) {
+  box-sizing: border-box; min-height: 38px; color: var(--t-ink);
+  background: var(--w-hl) 0 100% / 100% var(--w-hlh, 1px) no-repeat border-box, linear-gradient(100deg, var(--w-head-a), var(--w-head-b)) border-box !important; background-color: var(--w-head-b) !important;
+  border-bottom: 1px solid transparent !important; border-radius: calc(var(--w-r) - 1px) calc(var(--w-r) - 1px) 0 0 !important; box-shadow: inset 0 1px 0 rgb(255 255 255 / .07);
+}
+html[data-theme] :is(.fw-hd, .tn-p > .hd) > :is(b, h3) { font: 600 13px/1.2 system-ui, sans-serif; color: var(--t-ink); }
+/* heads that sat inside their window's padding become full-width bands */
+html[data-theme] #npop > .fw-hd { margin: -12px -12px 10px; padding: 6px 8px 6px 12px; }
+html[data-theme] #ed #spPop > .fw-hd { margin: -8px -8px 6px; padding: 5px 6px 5px 12px; }
+html[data-theme] #help > .fw-hd { margin: -16px -22px 12px; padding: 6px 8px 6px 22px; }
+html[data-theme] #mvP > .fw-hd { padding: 6px 8px 6px 12px; }
+html[data-theme] #apanel .fw-hd { padding: 6px 8px 6px 16px; }
+/* section bars (Resolve's Inspector) */
+html[data-theme] .fw :is(.cap, .lu-side > .lu-cap, .sc-g) { background: var(--w-sec); border-radius: 4px; padding: 4px 8px; color: var(--t-ink-2); }
+/* Lucia: her helpers as Settings' category column; the chat foot flat */
+html[data-theme] #luWin .lu-side { background: var(--w-nav); border-right-color: var(--w-line); }
+html[data-theme] #luWin :is(.lu-in, .lu-foot) { border-top-color: var(--w-line); }
+html[data-theme] #luWin .lu-side button:hover:not(:disabled) { background: var(--w-hov); }
+/* fields, dropdowns, checkboxes: the form rules in theme.css (round 7, D47); the label column in editor.js (.bx .r).
+   Speed / timing, + Note and Camera moves as Resolve's boxes (D49) */
+html[data-theme] #ed #spPop { width: 372px; }
+html[data-theme] #ed #spPop .r select { flex: none; width: 76px; }
+html[data-theme] #ed #toolStrip .pop button { border-radius: var(--f-radius); }   /* menus and Speed / timing sit in the tool row, whose own buttons keep 6 px */
+html[data-theme] #ed #spPop > .bh { margin: 8px 2px 4px; }
+html[data-theme] #ed #spPop .r button { width: auto; flex: 1 1 auto; height: 24px; padding: 0 8px; justify-content: center; }
+html[data-theme] #ed #spPop .r button.tog { flex-direction: row-reverse; justify-content: flex-end; gap: 8px; }
+html[data-theme] #npop > .bh { margin: 10px 0 5px; }
+html[data-theme] #npop .foot { margin-top: 10px; }
+html[data-theme] #mvP .sec > .bh:first-child { margin-top: 0; }
+html[data-theme] #mvP .sec { gap: 0; }
+
+/* --- menus: every dropdown and the context menu; plain items, separators with a small title, a check for the chosen one */
+html[data-theme] :is(.w-menu, .pop:not(.fw)) {
+  background-color: var(--w-body-b) !important; background-image: var(--w-body-x), linear-gradient(180deg, var(--w-body-a), var(--w-body-b)) !important;
+  border: 1px solid var(--w-medge) !important; border-radius: 8px !important; box-shadow: var(--w-msh) !important; color: var(--t-ink);
+}
+html[data-theme] :is(.w-menu, .pop:not(.fw)) > :is(button, div:not(.cap, .row, .h, .lu-cap)) { border-radius: 4px; }
+html[data-theme] :is(.w-menu, .pop:not(.fw)) > :is(button:not(.on), div:not(.cap, .row, .h, .lu-cap)):hover { background: var(--w-hov) !important; color: var(--t-ink); }
+html[data-theme] :is(.w-menu, .pop:not(.fw)) > :is(.cap, .h, .lu-cap) {
+  margin: 4px -4px 2px; padding: 7px 14px 2px; border-top: 1px solid var(--w-line); font: 600 10.5px/1.3 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--t-muted);
+}
+html[data-theme] #ed .pop:not(.fw) > .cap { margin: 4px -8px 2px; padding: 7px 16px 2px; }
+html[data-theme] :is(.w-menu, .pop:not(.fw)) > :is(.cap, .h, .lu-cap):first-child { margin-top: 0; border-top: 0; padding-top: 4px; }
+/* the View menu's switches become checkboxes */
+html[data-theme] #ed .pop button.tog::after, html[data-theme] #ed .pop button.tog.on::after {
+  content: ''; width: 14px; height: 14px; box-sizing: border-box; border-radius: 2px; transition: none; display: grid; place-items: center;
+  background: var(--f-bg); border: 1px solid var(--f-edge); font: 700 11px/1 system-ui, sans-serif; color: var(--f-text);
+}
+html[data-theme] #ed .pop button.tog.on::after { content: "\2713"; }   /* a check, no fill (Resolve, round 7) */
+
+/* --- fix-notes box (D54): window look, Cancel an orange pill with an X */
+html[data-theme] #fixbar {
+  background-color: var(--w-body-b) !important; background-image: var(--w-body-x), linear-gradient(180deg, var(--w-body-a), var(--w-body-b)) !important;
+  border: 1px solid var(--w-edge) !important; border-radius: var(--w-r) !important; box-shadow: var(--w-msh) !important; color: var(--t-ink); padding: 9px 9px 9px 14px; gap: 12px;
+}
+html[data-theme] #fixbar.bad { border-color: var(--t-err) !important; }
+html[data-theme] #fixbar .t { font: 600 13px/1.3 system-ui, sans-serif; color: var(--t-ink); }
+html[data-theme] #fixbar .sp { border-color: var(--fw-x, #ff8a3c); border-top-color: transparent; }
+html[data-theme] #fixbar.ok .sp { border-color: var(--t-ok); background: var(--t-ok); } html[data-theme] #fixbar.bad .sp { border-color: var(--t-err); background: var(--t-err); }
+html[data-theme] #fixbar .pg { height: 4px; background: var(--w-line); } html[data-theme] #fixbar .pg i { background: var(--fw-x, #ff8a3c); }
+html[data-theme] #fixbar .cx { display: inline-flex; align-items: center; gap: 6px; flex: none; height: 26px; padding: 0 12px 0 9px; border: 0; border-radius: 13px; cursor: pointer;
+  background: var(--fw-x, #ff8a3c); color: var(--fw-x-ink, #1a0d02); font: 600 12.5px/1 system-ui, sans-serif; }
+html[data-theme] #fixbar .cx::before { content: ""; width: 10px; height: 10px; background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 1.5l7 7M8.5 1.5l-7 7' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+html[data-theme] #fixbar .cx:hover { background: var(--fw-x-hi, #ffa35f); }
+html[data-theme] #fixbar .cx:focus-visible { outline: 2px solid var(--t-focus); outline-offset: 2px; }
+
+/* --- thin scrollbars in the theme, no arrow buttons */
+:is(.fw, .tn-p, .w-menu, .pop) ::-webkit-scrollbar, :is(.fw, .tn-p)::-webkit-scrollbar { width: 10px; height: 10px; }
+:is(.fw, .tn-p, .w-menu, .pop) ::-webkit-scrollbar-button, :is(.fw, .tn-p)::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+:is(.fw, .tn-p, .w-menu, .pop) :is(::-webkit-scrollbar-track, ::-webkit-scrollbar-corner), :is(.fw, .tn-p):is(::-webkit-scrollbar-track, ::-webkit-scrollbar-corner) { background: transparent; }
+:is(.fw, .tn-p, .w-menu, .pop) ::-webkit-scrollbar-thumb, :is(.fw, .tn-p)::-webkit-scrollbar-thumb { background: var(--w-thumb); border: 3px solid transparent; border-radius: 6px; background-clip: padding-box; }
+
+/* --- a short fade when a window or menu appears; none with reduced motion */
+@keyframes w-in { from { opacity: 0; } }
+html[data-theme] :is(.fw:not(.fw-min), .tn-p, .pop.open, .w-menu) { animation: w-in .14s ease-out; }
+@media (prefers-reduced-motion: reduce) { html[data-theme] :is(.fw:not(.fw-min), .tn-p, .pop.open, .w-menu) { animation: none; } }

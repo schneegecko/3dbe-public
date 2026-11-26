@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-128 -128 256 256" width="256" height="256"><defs>
+  <linearGradient id="of" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070b16"/><stop offset="1" stop-color="#1b2c55"/></linearGradient>
+  <linearGradient id="os" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#c9c6bf"/><stop offset="1" stop-color="#6f6d69"/></linearGradient>
+  <clipPath id="oc"><circle r="104"/></clipPath></defs>
+  <circle r="120" fill="#9a9894"/><circle r="117" fill="none" stroke="#5c5a57" stroke-width="2" stroke-dasharray="2 3"/>
+  <circle r="110" fill="url(#of)"/><circle r="104" fill="none" stroke="#ece4d2" stroke-width="4"/>
+  <g clip-path="url(#oc)">
+    <ellipse cy="118" rx="150" ry="40" fill="#2a3450" stroke="#ece4d2" stroke-width="3.5"/>
+    <path d="M-58 -59Q-56.88 -53.12 -51 -52Q-56.88 -50.88 -58 -45Q-59.12 -50.88 -65 -52Q-59.12 -53.12 -58 -59Z" fill="#ece4d2"/><path d="M-30 -75Q-29.2 -70.8 -25 -70Q-29.2 -69.2 -30 -65Q-30.8 -69.2 -35 -70Q-30.8 -70.8 -30 -75Z" fill="#ece4d2"/><path d="M46 -70Q46.96 -64.96 52 -64Q46.96 -63.04 46 -58Q45.04 -63.04 40 -64Q45.04 -64.96 46 -70Z" fill="#ece4d2"/><path d="M66 -41Q66.8 -36.8 71 -36Q66.8 -35.2 66 -31Q65.2 -35.2 61 -36Q65.2 -36.8 66 -41Z" fill="#ece4d2"/><path d="M-70 -23Q-69.2 -18.8 -65 -18Q-69.2 -17.2 -70 -13Q-70.8 -17.2 -75 -18Q-70.8 -18.8 -70 -23Z" fill="#ece4d2"/><path d="M20 -89Q20.8 -84.8 25 -84Q20.8 -83.2 20 -79Q19.2 -83.2 15 -84Q19.2 -84.8 20 -89Z" fill="#f08a24"/>
+  </g>
+  <ellipse cy="8" rx="86" ry="30" transform="rotate(-18)" fill="none" stroke="#ece4d2" stroke-width="5"/>
+  <g transform="translate(-6 22)">
+    <rect x="-34" y="-20" width="44" height="40" rx="7" fill="url(#os)" stroke="#070b16" stroke-width="3"/>
+    <rect x="-27" y="-30" width="16" height="11" rx="3" fill="url(#os)" stroke="#070b16" stroke-width="3"/>
+    <path d="M10 -11 L28 -19 V19 L10 11 Z" fill="#cfccc4" stroke="#070b16" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="-12" r="9" fill="#1b2c55" stroke="#ece4d2" stroke-width="3"/>
+  </g>
+  <path d="M62 -43Q64.4 -30.4 77 -28Q64.4 -25.6 62 -13Q59.6 -25.6 47 -28Q59.6 -30.4 62 -43Z" fill="#f08a24"/></svg>

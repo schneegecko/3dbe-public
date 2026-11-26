@@ -1,0 +1,11 @@
+Seedance 3D Blockout Editor for Seedance 2.5
+Copyright 2026 Sirio Berati
+
+This product includes software developed by Sirio Berati.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+3DBE · 3D Blockout Editor (vio edition) is a modified version of it (fork, since 2026-11-19).
+Modifications copyright 2026 schneegecko, under the same licence.
+Changed and added: a provider layer with Tein and a provider-neutral export package, a send switch with price
+confirmation, a scene manager, Build with Claude, the character library, and Windows and security fixes.
+CHANGELOG.md lists the changes; the source this fork started from is v0.1.5 of the original.

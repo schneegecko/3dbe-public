@@ -1,0 +1,236 @@
+/* Resolve shell (fork file, ADR 0004): header 40 px, tool row 38 px, page bar 32 px, scene panel, in the theme tokens.
+   body.clean and #ed outrank editor.js's own rules. */
+
+/* --- header in one row (D17, AK19 to AK22) */
+html body.clean #ed #tb { height: 40px; min-height: 0 !important; box-sizing: border-box; flex-wrap: nowrap !important; gap: 4px; padding: 0 8px !important; align-items: center; white-space: nowrap; }
+body.clean #ed #tb > * { flex: none; }
+body.clean #ed #tb > .tb-gap { flex: 1 1 0 !important; min-width: 6px; align-self: stretch; }
+body.clean #ed #tb > #tnHost { flex: none !important; margin: 0 !important; gap: 2px !important; }
+#tb .tb-sep { width: 1px; height: 18px; background: var(--t-line, #38393f); margin: 0 4px; }
+body.clean #ed #tb button, body.clean #ed #tb select { height: 30px; padding: 0 9px; }
+body.clean #ed #tb button.io { width: 30px; padding: 0; }
+body.clean #ed #tb button .ico { margin-right: 6px; }
+body.clean #ed #tb button.io .ico { margin: 0; }
+body.clean #ed #tb .ddt { padding: 0 8px; }
+body.clean #ed #tb .ddt .ico { margin-right: 5px; }
+body.clean #ed #tb .tn-b, body.clean #ed #tb .bk-b { height: 30px !important; min-height: 30px !important; border-color: transparent !important; }
+body.clean #ed #tb .bk-b { padding: 0 9px 0 7px !important; }
+body.clean #ed #tb .tn-b { padding: 0 9px !important; gap: 6px; }
+body.clean #ed #tb .tn-b:hover, body.clean #ed #tb .bk-b:hover { border-color: transparent !important; }
+#tb .pop { top: 34px; }
+
+/* left: logo and "3DBE" as one link, then the project name, which alone shrinks */
+body.clean #ed #tb > #tbBrand { display: contents; }
+#tbHome { display: inline-flex; align-items: center; gap: 4px; flex: none; padding: 3px 4px 3px 0;   /* D144: 9 px back for the wider logo, the header keeps one row at 1600 px */ border-radius: 6px; color: var(--t-ink, #ececee); text-decoration: none; }
+#tbHome:hover { background: var(--t-hover, #ffffff14); }
+#tbHome:focus-visible { outline: 2px solid var(--t-focus, #7fb6ff); outline-offset: 1px; }
+#tbHome img { display: block; width: 40px; height: 24px; flex: none; }   /* fork (D144): two orbs, Vio and 3DBE */
+#tbHome .bn { font: 700 14px/1 var(--ed-display, system-ui), system-ui, sans-serif; letter-spacing: .02em; color: var(--t-ink, #ececee); display: flex; flex-direction: column; gap: 2px; }
+/* fork (D137): under the name, small: which fork this is. In CSS, so the link's text stays "3DBE". */
+#tbHome .bn::after { content: "vio edition"; font: 600 8px/1 ui-monospace, 'IBM Plex Mono', monospace; letter-spacing: .13em; text-transform: uppercase; color: var(--t-muted, #b4b6be); white-space: nowrap; }
+body.clean #ed #tb #tbBrand .sub { display: block !important; flex: 0 1 auto; min-width: 0; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 0 !important; padding: 0 !important; color: var(--t-muted, #b4b6be); font: 500 13px/1.2 var(--ed-body, system-ui), system-ui, sans-serif; }
+body.clean #ed #tb #tbBrand .sub::before { content: "·"; margin: 0 6px 0 1px; }
+#tbBrand .sub:empty { display: none !important; }
+
+/* centre: big view, layouts, View menu */
+#tb .tb-seg { display: inline-flex; align-items: center; gap: 1px; height: 30px; box-sizing: border-box; padding: 1px; border: 1px solid var(--t-line, #38393f); border-radius: 8px; }
+body.clean #ed #tb .tb-seg button { height: 26px; padding: 0 9px; border-radius: 6px; }
+body.clean #ed #tb .tb-seg button.io { width: 28px; padding: 0; }
+#tb .tb-lay { margin-left: 2px; }
+body.clean #ed #tb #sLayout { display: none !important; }
+/* D61: the main view in its badge colour (theme.css --v-*): the active one filled, the others only their icon in it */
+#tb .tb-views [data-v="3d"] { --vc: var(--v-3d); --vk: var(--v-3d-ink); --vi: var(--v-3d-i); }
+#tb .tb-views [data-v="plan"] { --vc: var(--v-plan); --vk: var(--v-plan-ink); --vi: var(--v-plan-i); }
+#tb .tb-views [data-v="cam"] { --vc: var(--v-cam); --vk: var(--v-cam-ink); --vi: var(--v-cam-i); }
+body.clean #ed #tb .tb-views button { color: var(--t-ink); }
+body.clean #ed #tb .tb-views button .ico { color: var(--vi); }
+body.clean #ed #tb .tb-views button.on, body.clean #ed #tb .tb-views button.on:hover { background: var(--vc); color: var(--vk); font-weight: 700; }
+body.clean #ed #tb .tb-views button.on .ico { color: var(--vk); }
+#tb .tb-lbl { margin: 0 2px 0 8px; font: 700 9.5px/1 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--label, var(--t-muted)); }
+/* D56: Export blockout, outlined, in one group with Generate (Generate keeps its own look, ADR 0006) */
+#tb .tb-gen { display: inline-flex; align-items: center; gap: 6px; }
+body.clean #ed #tb #bExport { display: inline-flex; align-items: center; height: 28px; padding: 0 10px 0 8px; border: 1px solid var(--t-line-strong); border-radius: 6px; background: transparent; color: var(--t-ink); font: 600 12.5px/1 system-ui, sans-serif; }
+body.clean #ed #tb #bExport:hover { background: var(--t-hover); border-color: var(--t-ink-2); }
+body.clean #ed #tb #bExport.busy { border-color: var(--fw-x, #ff8a3c); font-variant-numeric: tabular-nums; }
+
+/* right: actions, Generate last (ADR 0006) */
+body.clean #ed #tb #fps { min-width: 42px; text-align: right; font: 500 11px/1 var(--ed-mono, ui-monospace), monospace; color: var(--t-muted, #b4b6be); }
+body.clean #ed #tb #bDraftTop { height: 30px !important; padding: 0 11px !important; margin: 0 !important; display: inline-flex; align-items: center; font: 700 14px var(--ed-display, system-ui), system-ui, sans-serif !important; }
+body.clean #ed #tb #bDraftTop .ico { width: 15px; height: 15px; margin-right: 6px; }
+#bDraftTop .coin { flex: none; margin-left: 7px; opacity: .85; }
+#ed #bDraft[hidden] { display: none !important; }
+body.clean #ed #tb .th-sw .th-btn { width: 30px; padding: 0; }
+/* D70: Scenes | Generations | Inspector, one block weakly tinted violet (--tb-scn), an icon and a word each; pressed = more violet */
+#tb .tb-scn { display: inline-flex; align-items: center; gap: 1px; height: 30px; box-sizing: border-box; padding: 0 2px; border-radius: 3px; margin-right: 4px;
+  background: var(--tb-scn-bg, color-mix(in srgb, var(--tb-scn) var(--tb-p), transparent)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tb-scn) 36%, transparent); }
+body.clean #ed #tb .tb-scn button { width: auto; height: 26px; padding: 0 8px; display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 3px; background: transparent; color: var(--t-ink); font: 600 12.5px/1 system-ui, sans-serif; }
+body.clean #ed #tb .tb-scn button .ico { margin: 0; color: var(--tb-scn-i); }
+body.clean #ed #tb .tb-scn button:hover { background: color-mix(in srgb, var(--tb-scn) 22%, transparent); }
+body.clean #ed #tb .tb-scn button[aria-pressed="true"] { background: color-mix(in srgb, var(--tb-scn) 34%, transparent); }
+/* D71: the cog's orange dot (tein-ui.js) on the header's own ground */
+#tb .tn-dot { box-shadow: 0 0 0 1.5px var(--t-bg); }
+/* narrow: labels fold to icons, names stay in the tooltips */
+@media (max-width: 1199px) {
+  body.clean #ed #tb .tb-seg:not(.tb-lay) button { font-size: 0; width: 30px; padding: 0; justify-content: center; }
+  body.clean #ed #tb .tb-seg:not(.tb-lay) button .ico { margin: 0; }
+}
+@media (max-width: 1499px) {
+  body.clean #ed #tb #tnHost .lb, body.clean #ed #tb #bBack span, body.clean #ed #tb #ddView .lbv, body.clean #ed #tb #bExport:not(.busy) .lb, #tb .tb-lbl, #tb .tb-scn .lb { display: none; }
+  body.clean #ed #tb .tb-scn button { width: 30px; padding: 0; justify-content: center; }
+  body.clean #ed #tb #bExport:not(.busy) { width: 30px; padding: 0; justify-content: center; } body.clean #ed #tb #bExport:not(.busy) .ico { margin: 0; }
+  body.clean #ed #tb .bk-b { padding: 0 8px !important; }
+}
+
+/* --- one tool row above the timeline (D19, D33, AK23, AK45) */
+/* groups tinted in their lane colour: keys yellow, timing orange, notes green, Lucia violet. D46 (round 6): stronger, measured in
+   five themes: surface against the row 1.4 to 2.1, OKLCH chroma 0.03 to 0.10, labels 4.5, icons 3; light grounds take darker hues */
+#toolStrip { flex: none; position: relative; z-index: 20; display: flex; align-items: center; gap: 4px; height: 38px; box-sizing: border-box; padding: 0 8px; white-space: nowrap;
+  background: var(--t-bg, #1f2024); border-top: 1px solid var(--t-line, #38393f); color: var(--t-ink, #ececee); }
+#toolStrip > *, #toolStrip .tg > * { flex: none; }
+#toolStrip .tg { display: inline-flex; align-items: center; gap: 1px; height: 30px; box-sizing: border-box; padding: 0 3px; border-radius: 7px; background: var(--tg, var(--t-panel, #28292e)); }
+#toolStrip .tg[hidden], #ed #tl > #tr { display: none; }
+#toolStrip { --tg-p: 22%; --tg-b: var(--t-panel, #28292e); --tg-y: #ffcc33; --tg-o: #ff9d3c; --tg-g: #6fd08c; --tg-v: #a48bff; }
+html[data-theme=nebula] #toolStrip { --tg-p: 24%; }
+html:is([data-theme=light], [data-theme=sepia]) #toolStrip { --tg-p: 30%; --tg-b: var(--t-soft); --tg-y: #c99400; --tg-o: #e0700a; --tg-g: #2a9d4c; --tg-v: #7d5ce8; }
+html[data-theme=sepia] #toolStrip { --tg-y: #b98a00; --tg-o: #d0650a; --tg-g: #3a8f48; }
+#toolStrip :is(.tg-keys, .tg-clean) { --tc: var(--tg-y); } #toolStrip .tg-time { --tc: var(--tg-o); } #toolStrip .tg-notes { --tc: var(--tg-g); } #toolStrip .tg-lu { --tc: var(--tg-v); }
+#toolStrip .tg-tf { --tc: var(--v-cam, #f0a03a); }   /* D60: the camera's own tools in the camera colour (the Final shot badge) */
+#toolStrip :is(.tg-tf, .tg-keys, .tg-clean, .tg-time, .tg-notes, .tg-lu) { --tg: color-mix(in srgb, var(--tc) var(--tg-p), var(--tg-b)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc) 38%, transparent); }
+#ed #toolStrip :is(.tg-tf, .tg-keys, .tg-clean, .tg-time, .tg-notes, .tg-lu) kbd.ts-k { color: var(--t-ink-2, #dcdde1); }
+html[data-theme] #ed #toolStrip :is(.tg-tf, .tg-keys, .tg-clean, .tg-time, .tg-notes, .tg-lu) button.on { color: var(--t-ink); font-weight: 600; }   /* the accent text reads below 4.5 on a tint over a tint */
+#toolStrip .tg-tf { padding-left: 6px; } #toolStrip .tg-hd { display: inline-flex; align-items: center; margin-right: 4px; color: var(--t-ink); }
+#toolStrip .tg-hd svg { display: block; }
+/* D58: transport orange (the windows' X tokens), Play round, filled and the largest control of the row; Generate keeps the
+   header's only orange label (ADR 0006) */
+#toolStrip .tg-tp { --tg: transparent; height: 32px; gap: 2px; }
+#ed #toolStrip .tg-tp button:not(#bPlay) { color: var(--fw-x, #ff8a3c); }
+#ed #toolStrip .tg-tp button:not(#bPlay):hover { color: var(--t-ink); }
+html[data-theme] #ed #toolStrip #bPlay { width: 32px !important; min-width: 32px; height: 32px; padding: 0; margin: 0 3px; justify-content: center; border: 0; border-radius: 50%;
+  background: var(--fw-x, #ff8a3c); color: var(--fw-x-ink, #1a0d02); font-size: 0; box-shadow: 0 0 0 1px color-mix(in srgb, var(--fw-x, #ff8a3c) 50%, transparent); }
+html[data-theme] #ed #toolStrip #bPlay:hover { background: var(--fw-x-hi, #ffa35f); }
+html[data-theme] #ed #toolStrip #bPlay .ico { width: 16px; height: 16px; margin: 0 0 0 1px; }
+html[data-theme] #ed #toolStrip #bPlay.on .ico { margin: 0; }
+#ed #toolStrip #bPlay:focus-visible { outline: 2px solid var(--t-focus); outline-offset: 2px; }
+/* D59: the time readout is information, not a control: the inspector's label colour, no frame, no fill, no pointer */
+#toolStrip .tg-info { --tg: transparent; padding: 0; }
+html[data-theme] #ed #toolStrip #tm { color: var(--label, var(--t-muted)); background: none; border: 0; box-shadow: none; cursor: default; }
+#toolStrip .ts-gap { flex: 1 1 0; min-width: 8px; }
+#ed #toolStrip .ts-more[hidden] { display: none; }
+#ed #toolStrip button { height: 26px; padding: 0 8px; border-radius: 6px; font-size: 12.5px; display: inline-flex; align-items: center; }
+#ed #toolStrip button.io { width: auto; min-width: 28px; padding: 0 6px; }
+#ed #toolStrip button .ico { margin-right: 6px; }
+#ed #toolStrip button.io .ico { margin: 0; }
+#ed #toolStrip kbd.ts-k { margin-left: 4px; padding: 0; border: 0; background: none; font: 600 10px/1 var(--ed-mono, ui-monospace), monospace; color: var(--t-muted, #b4b6be); }
+#ed #toolStrip button.on kbd.ts-k { color: inherit; }
+#ed #toolStrip #tm { width: 19.6em; overflow: hidden; text-overflow: ellipsis; padding: 0 6px; font: 500 12.5px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+#toolStrip .pop { top: 30px; }
+#toolStrip .ts-more .pop { left: auto; right: 0; }
+#ed #toolStrip .ts-more .pop > * { width: auto; align-self: stretch; justify-content: flex-start; }
+#ed #toolStrip .ts-more .pop .io::after { content: attr(data-name); margin-left: 8px; }
+#ed #toolStrip .ts-more .pop kbd.ts-k { order: 2; margin-left: auto; padding-left: 14px; }
+#ed #toolStrip .ts-more .pop :is(label, #len, .zgrp) { min-height: 32px; padding: 0 8px; }
+#ed #toolStrip .ts-more .zgrp > * { flex: none; }
+.ts-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* compact steps of FOLD (tools-ui.js); names stay in the tooltips */
+#ed #toolStrip.ts-c1 .tg kbd.ts-k { display: none; }
+#ed #toolStrip.ts-c2 .tg :is(#bAuto, #bAnimate), #ed #toolStrip.ts-c3 .tg :is(#bSmooth, #bSimplify), #ed #toolStrip.ts-c4 .tg :is(#bAssist, #ddSpeed) { font-size: 0; padding: 0 7px; }
+#ed #toolStrip :is(.ts-c2 #bAnimate, .ts-c3 #bSmooth, .ts-c3 #bSimplify, .ts-c4 #ddSpeed) .ico, #ed #toolStrip.ts-c2 #bAuto .ts-rec, #ed #toolStrip.ts-c4 #bAssist img { margin: 0 !important; }
+#toolStrip.ts-c3 { gap: 2px; padding: 0 4px; }
+#toolStrip.ts-c3 .tg { padding: 0 1px; }
+#ed #toolStrip.ts-c3 #tm { font-size: 11.5px; padding: 0 3px; }   /* a fixed width: the readout changes every frame, the row must not */
+#ed #toolStrip.ts-c5 #tm { width: 12.4em; } #ed #toolStrip.ts-c5 .tg-hd { display: none; }
+/* auto-key: a record dot, red when on */
+#toolStrip .ts-rec { display: inline-block; flex: none; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: var(--t-line-strong, #8b8d96); }
+#toolStrip #bAuto.on .ts-rec { background: var(--t-rec, #ff4d4f); box-shadow: 0 0 6px color-mix(in srgb, var(--t-rec, #ff4d4f) 55%, transparent); }
+/* key at the playhead: the diamond fills */
+#tsKeyDot { display: inline-block; flex: none; width: 9px; height: 9px; margin: 0 6px; box-sizing: border-box; transform: rotate(45deg); border: 1.5px solid var(--t-muted, #b4b6be); background: transparent; }
+#tsKeyDot.on { background: var(--t-key, #ffcc33); border-color: var(--t-key-edge, #ffcc33); }
+/* tracking chip: shrinks to its dot when the row is full */
+#toolStrip .ts-chip { display: inline-flex; align-items: center; gap: 6px; flex: 0 1 auto; min-width: 22px; height: 22px; box-sizing: border-box; padding: 0 7px; overflow: hidden; border-radius: 11px; border: 1px solid color-mix(in srgb, var(--t-ok, #8ff0b2) 45%, transparent); color: var(--t-ok, #8ff0b2); font: 600 11px/1 system-ui, sans-serif; }
+#toolStrip #tsChips { display: contents; }
+#toolStrip .ts-chip span { overflow: hidden; text-overflow: ellipsis; }
+#toolStrip .ts-chip[hidden] { display: none; }
+#toolStrip .ts-chip i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--t-ok, #8ff0b2); }
+
+/* --- page bar: one flat row, icon beside label (D20, AK24) */
+#ed #shPages { flex: none; height: 32px; box-sizing: border-box; display: flex; align-items: stretch; gap: 0; padding: 0 12px; background: var(--t-panel, #28292e); border-top: 1px solid var(--t-line, #38393f); position: relative; z-index: 6; }
+#ed #shPages button:focus-visible { outline: 2px solid var(--t-focus, #7fb6ff); outline-offset: -2px; }
+#ed #shPages.icons .pb-w { display: none; }
+/* D57, D65 to D69: the page bar's tools (tools-ui.js mountBar) between version and credit: CAMERA AIDS and VIEW as two blocks
+   weakly tinted (camera colour, blue-grey; theme.css --pb-*), then Fit 30 s and the length as plain information. An icon and a
+   short word per item while the width allows; short of width -1 to -6 (words, labels, a short readout), never a More */
+#ed #pbTools { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 6px; }
+#ed #pbTools > * { flex: none; }
+#ed #shPages .tg { display: inline-flex; align-items: center; gap: 1px; height: 26px; box-sizing: border-box; padding: 0 3px; border-radius: 3px; }
+#ed #shPages .tg[hidden] { display: none; }
+#ed #shPages .tg-aids { --pbc: var(--pb-cam); --pbi: var(--pb-cam-i); } #ed #shPages .tg-view { --pbc: var(--pb-view); --pbi: var(--pb-view-i); --pbb: var(--pb-view-bg); }
+#ed #shPages :is(.tg-aids, .tg-view) { padding-left: 8px; background: var(--pbb, color-mix(in srgb, var(--pbc) var(--pb-p), var(--t-panel))); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pbc) 34%, transparent); }
+#ed #shPages :is(.tg-aids, .tg-view) button .ico { color: var(--pbi); }
+#ed #shPages .tg-take { padding: 0 2px; }
+#ed #shPages .pb-lbl { margin-right: 6px; font: 700 9.5px/1 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--label, var(--t-muted)); white-space: nowrap; }
+#ed #shPages .tg :is(button, label) { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 7px; border-radius: 4px; cursor: pointer; white-space: nowrap;
+  color: var(--t-muted, #b4b6be); font: 600 12px/1 system-ui, sans-serif; }
+#ed #shPages .tg :is(button, label):hover { color: var(--t-ink); background: var(--t-hover); }
+#ed #shPages .tg button.on { color: var(--t-ink); background: color-mix(in srgb, var(--t-accent) 30%, transparent); }
+#ed #shPages .tg button .ico { flex: none; margin: 0; }
+#ed #shPages .tg :is(button, label):focus-visible { outline: 2px solid var(--t-focus); outline-offset: -2px; }
+#ed #shPages .tg input[type=checkbox] { margin: 0; }
+/* D69: the length is information like the time readout (D59): label colour, no fill, no pointer; -5 swaps in its short form */
+#ed #shPages .tg :is(#len, #pbLenS) { padding: 0 4px; color: var(--label, var(--t-muted)); cursor: default; font: 500 11.5px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#ed #shPages #len { display: inline !important; } #ed #shPages #pbLenS, #ed #pbTools.pb-c5 #len { display: none !important; } #ed #pbTools.pb-c5 #pbLenS { display: inline !important; }   /* upstream hides #len below 1600 px */
+#ed #shPages .zgrp { gap: 0 !important; } #ed #shPages .zgrp > .muted { padding: 0 4px 0 2px; color: var(--t-muted); font: 600 12px/1 system-ui, sans-serif; }
+#ed #shPages .zgrp button { min-width: 22px; padding: 0 5px; justify-content: center; }
+#ed #pbTools.pb-c1 .tg :is(#bZoom, #bZoomReset, #bMoves, #iLevel, #iReset) .pb-w, #ed #pbTools.pb-c2 .tg-aids .pb-w, #ed #pbTools.pb-c3 .tg-view :is(.pb-w, .zgrp > .muted:first-child), #ed #pbTools.pb-c4 .pb-lbl { display: none; }
+#ed #pbTools.pb-c4 :is(.tg-aids, .tg-view) { padding-left: 3px; }
+#ed #pbTools.pb-c6 { gap: 3px; } #ed #pbTools.pb-c6 .tg :is(button, label) { padding: 0 5px; }
+/* narrow: the version gives way first (its full text stays in the tooltip) */
+@media (max-width: 1499px) { #ed #shPages .sh-end.sh-l { max-width: 13%; } }
+/* D55: the Speed graph eye took the page bar's Timing. D80 (fork.8): an orange icon, larger than the grey lane eyes, no circle behind it
+   (no ring, no fill); open eye = graph shown, crossed eye = hidden, as on the other lanes. Hover as on the other eyes. */
+html[data-theme] #tracks .lab.g .eye[data-eye="graph"] { width: 26px; height: 26px; min-width: 26px; padding: 0; display: inline-grid; place-items: center; color: var(--fw-x, #ff8a3c); box-shadow: none; background: transparent; }
+html[data-theme] #tracks .lab.g .eye[data-eye="graph"].off { color: var(--fw-x, #ff8a3c); }
+html[data-theme] #tracks .lab.g .eye[data-eye="graph"]:hover { background: var(--ed-hover, var(--t-hover)); }
+html[data-theme] #tracks .lab.g .eye[data-eye="graph"] .ico { width: 18px; height: 18px; }
+html[data-theme] #tracks .lab.g .eye[data-eye="graph"]:focus-visible { outline: 2px solid var(--t-focus); outline-offset: 2px; }
+
+/* --- scene panel */
+#ed #shLib { flex: none; width: 236px; display: flex; flex-direction: column; min-height: 0; background: var(--t-panel, #28292e); border-right: 1px solid var(--t-line, #38393f); color: var(--t-ink, #ececee); font: 12px/1.35 system-ui, sans-serif; }
+#ed #shLib[hidden] { display: none; }
+#ed #shLib .sh-h { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border-bottom: 1px solid var(--t-line, #38393f); }
+#ed .sh-eb { font: 700 10px/1.2 system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--t-muted, #b4b6be); }
+#ed #shLib .sh-all { all: unset; cursor: pointer; color: var(--t-accent-text, #9cc3ff); font-weight: 600; }
+#ed #shLib .sh-all:focus-visible, #ed #shLib .sh-more:focus-visible { outline: 2px solid var(--t-focus, #7fb6ff); outline-offset: 2px; border-radius: 4px; }
+#ed #shLib .sh-more { all: unset; box-sizing: border-box; cursor: pointer; padding: 8px 10px; border: 1px dashed var(--t-line-strong, #8b8d96); border-radius: 6px; color: var(--t-accent-text, #9cc3ff); font-weight: 600; text-align: center; }
+#ed #shLib .sh-more:hover { background: var(--t-hover, #ffffff14); }
+#ed #shLib .sh-p .sh-st { font-style: normal; color: var(--t-key, #ffcc33); }
+#ed #shLib .sh-all:hover { text-decoration: underline; }
+#ed #shLib .sh-list { flex: 1; overflow: auto; padding: 8px; display: grid; align-content: start; gap: 6px; }
+#ed #shLib .sh-p { all: unset; box-sizing: border-box; display: block; position: relative; padding: 8px 10px 8px 13px; border-radius: 6px; cursor: pointer; background: var(--t-soft, #303137); border: 1px solid var(--t-line, #38393f); }
+#ed #shLib .sh-p::before { content: ""; position: absolute; left: 0; top: 7px; bottom: 7px; width: 3px; border-radius: 2px; background: var(--mark, var(--t-line-strong, #8b8d96)); }
+#ed #shLib .sh-p { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px; align-items: center; min-height: 62px; padding: 8px 9px 8px 12px; }   /* fork (D126): a small picture, a taller tile */
+#ed #shLib .sh-th { display: grid; place-items: center; width: 76px; aspect-ratio: 16 / 9; border-radius: 5px; overflow: hidden; background: var(--t-well, #18191c); border: 1px solid var(--t-line, #38393f); box-sizing: border-box; }
+#ed #shLib .sh-th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#ed #shLib .sh-th .sc-ph { font: 600 15px system-ui, sans-serif; color: var(--t-muted, #b4b6be); }
+#ed #shLib .sh-tx { display: block; min-width: 0; }
+#ed #shLib .sh-tx b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#ed #shLib .sh-p[disabled] .sh-th { opacity: .55; }
+#ed #shLib .sh-p.cur { border-color: var(--t-primary, #ff9a3c); cursor: default; }
+#ed #shLib .sh-p.cur::before { background: var(--mark, var(--t-primary, #ff9a3c)); }
+#ed #shLib .sh-p:not(.cur):not([disabled]):hover { border-color: var(--t-line-strong, #8b8d96); }
+#ed #shLib .sh-p:focus-visible { outline: 2px solid var(--t-focus, #7fb6ff); outline-offset: 1px; }
+#ed #shLib .sh-p[disabled] { cursor: not-allowed; }
+#ed #shLib .sh-p b { display: block; font-size: 12.5px; margin: 1px 0; color: var(--t-ink, #ececee); }
+#ed #shLib .sh-p small { color: var(--t-muted, #b4b6be); font-size: 11px; }
+#ed #shLib .sh-eb.now { color: var(--t-paid, #ffc27a); }
+/* the fold tab (D23) at the views' left edge */
+#ed #shFold { position: absolute; left: 0; top: 50%; z-index: 10; width: 14px; height: 44px; margin: -22px 0 0; padding: 0; display: grid; place-items: center; box-sizing: border-box; border: 1px solid var(--t-line-strong, #8b8d96); border-left: 0; border-radius: 0 7px 7px 0; background: var(--t-panel, #28292e); color: var(--t-ink, #ececee); cursor: pointer; }
+#ed #shFold:hover { background: var(--t-soft, #303137); border-color: var(--t-focus, #7fb6ff); }
+#ed #shFold:focus-visible { outline: 2px solid var(--t-focus, #7fb6ff); outline-offset: 1px; }
+#ed #shFold svg { width: 9px; height: 9px; fill: currentColor; transition: transform .15s; }
+#ed #shFold[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+/* Nebula: glowing underline, the panel with a violet edge */
+html[data-theme="nebula"] #ed #shPages { background-image: radial-gradient(40% 200% at 85% 100%, rgba(255, 140, 40, .16), transparent 70%), radial-gradient(35% 200% at 10% 100%, rgba(150, 90, 255, .16), transparent 70%); box-shadow: inset 0 1px 0 rgba(120, 140, 220, .25); }
+html[data-theme="nebula"] #ed #shLib { background-image: radial-gradient(90% 40% at 0% 100%, rgba(150, 90, 255, .16), transparent 70%), var(--t-dots); background-size: auto, 22px 22px; background-attachment: scroll, fixed; box-shadow: inset -1px 0 0 rgba(160, 130, 255, .3); }   /* D53: the dot grid of theme.css */
+html[data-theme="nebula"] #ed #shLib .sh-p { border-radius: 9px; }
+html[data-theme="nebula"] #ed #shLib .sh-p.cur { box-shadow: 0 0 16px rgba(255, 150, 50, .3); }

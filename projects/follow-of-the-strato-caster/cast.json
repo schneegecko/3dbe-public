@@ -1,0 +1,9 @@
+[
+  { "name": "Vio", "kind": "person", "pill": "red", "pillHex": "#ff2d20", "look": "young woman pilot, flight suit, white helmet with the visor up", "pose": "seated in the cockpit under the canopy, both hands on the stick" },
+  { "name": "Strato Caster", "kind": "object", "look": "flat delta-shaped stealth jet, 32 m long, 17 m wide, two canted tail fins, small glass canopy, one wide glowing exhaust (blue boxes in the blockout)" },
+  { "name": "Escort drone", "kind": "object", "look": "small unmanned combat drone, matte black, 7 m wingspan, one red sensor eye in the nose" },
+  { "name": "Second escort", "kind": "object", "look": "small unmanned combat drone, matte black, 7 m wingspan, one red sensor eye in the nose" },
+  { "name": "Overshooting drone", "kind": "object", "look": "small unmanned combat drone, matte black, 7 m wingspan, one red sensor eye in the nose" },
+  { "name": "Big drone", "kind": "object", "look": "large enemy drone, matte black, 26 m wingspan, 22 m long, two engine pods, two canted fins, a red sensor strip across the nose" },
+  { "name": "Explosion", "kind": "object", "look": "huge orange fireball with black smoke and black wreckage falling out of it" }
+]

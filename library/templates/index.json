@@ -1,0 +1,332 @@
+{
+ "kind": "pov-templates-index",
+ "v": 1,
+ "note": "Ready-made 4-second shots from the \"every AI filmmaker should know\" reels. Each opens as a new copy of its example project with the camera and speed already set.",
+ "groups": [
+  {
+   "id": "camera-moves",
+   "title": "Camera moves",
+   "items": [
+    {
+     "id": "bullet-time",
+     "file": "bullet-time.json",
+     "name": "Bullet time",
+     "project": "street-pov",
+     "text": "The action almost stops while the camera swings round the skater, then real time comes back.",
+     "len": 4.0,
+     "preview": "library/previews/tpl-bullet-time.mp4",
+     "poster": "library/previews/tpl-bullet-time.jpg",
+     "result": "library/previews/tpl-bullet-time-result.mp4"
+    },
+    {
+     "id": "vertigo",
+     "file": "vertigo.json",
+     "name": "Vertigo",
+     "project": "street-pov",
+     "text": "The camera pushes in while the lens widens, so the office man keeps his size and the street stretches behind him.",
+     "len": 4.0,
+     "preview": "library/previews/tpl-vertigo.mp4",
+     "poster": "library/previews/tpl-vertigo.jpg",
+     "result": "library/previews/tpl-vertigo-result.mp4"
+    },
+    {
+     "id": "threading-the-needle",
+     "file": "threading-the-needle.json",
+     "name": "Threading the needle",
+     "project": "street-pov",
+     "text": "The camera flies through a narrow gap toward the donut stand, using the film's own camera.",
+     "len": 4.0,
+     "preview": "library/previews/tpl-threading-the-needle.mp4",
+     "poster": "library/previews/tpl-threading-the-needle.jpg",
+     "result": "library/previews/tpl-threading-the-needle-result.mp4"
+    },
+    {
+     "id": "the-dive",
+     "file": "the-dive.json",
+     "name": "The dive",
+     "project": "street-pov",
+     "text": "A steep drop down the side of the tower to the street, using the film's own camera.",
+     "len": 4.0,
+     "preview": "library/previews/tpl-the-dive.mp4",
+     "poster": "library/previews/tpl-the-dive.jpg",
+     "result": "library/previews/tpl-the-dive-result.mp4"
+    },
+    {
+     "id": "wipe-and-whip",
+     "file": "wipe-and-whip.json",
+     "name": "Wipe and whip",
+     "project": "street-pov",
+     "text": "The camera holds on the police car, then whips across to the red car as they pass.",
+     "len": 4.0,
+     "preview": "library/previews/tpl-wipe-and-whip.mp4",
+     "poster": "library/previews/tpl-wipe-and-whip.jpg",
+     "result": "library/previews/tpl-wipe-and-whip-result.mp4"
+    },
+    {
+     "id": "gods-eye-to-hero",
+     "file": "gods-eye-to-hero.json",
+     "name": "God's eye to hero",
+     "project": "street-pov",
+     "text": "Starts straight above the woman and drops down to a low, wide hero angle beside her.",
+     "len": 4.0,
+     "preview": "library/previews/tpl-gods-eye-to-hero.mp4",
+     "poster": "library/previews/tpl-gods-eye-to-hero.jpg",
+     "result": "library/previews/tpl-gods-eye-to-hero-result.mp4"
+    },
+    {
+     "id": "wheel-level-chase",
+     "file": "wheel-level-chase.json",
+     "name": "Wheel-level chase",
+     "project": "street-pov",
+     "text": "Rides beside the red car at wheel height while it races past.",
+     "len": 4.0,
+     "preview": "library/previews/tpl-wheel-level-chase.mp4",
+     "poster": "library/previews/tpl-wheel-level-chase.jpg",
+     "result": "library/previews/tpl-wheel-level-chase-result.mp4"
+    },
+    {
+     "id": "hero-arc",
+     "file": "hero-arc.json",
+     "name": "Hero arc",
+     "project": "street-pov",
+     "text": "A low arc round the cat that moves in closer as it goes.",
+     "len": 4.0,
+     "preview": "library/previews/tpl-hero-arc.mp4",
+     "poster": "library/previews/tpl-hero-arc.jpg",
+     "result": "library/previews/tpl-hero-arc-result.mp4"
+    },
+    {
+     "id": "follow-and-reveal",
+     "file": "follow-and-reveal.json",
+     "name": "Follow and reveal",
+     "project": "street-pov",
+     "text": "Follows the eagle and opens up to show the city, using the film's own camera.",
+     "len": 4.0,
+     "preview": "library/previews/tpl-follow-and-reveal.mp4",
+     "poster": "library/previews/tpl-follow-and-reveal.jpg",
+     "result": "library/previews/tpl-follow-and-reveal-result.mp4"
+    },
+    {
+     "id": "barrel-roll",
+     "file": "barrel-roll.json",
+     "name": "Barrel roll",
+     "project": "street-pov",
+     "text": "The camera rolls a full turn on its own axis while it travels.",
+     "len": 4.0,
+     "preview": "library/previews/tpl-barrel-roll.mp4",
+     "poster": "library/previews/tpl-barrel-roll.jpg"
+    },
+    {
+     "id": "crash-zoom",
+     "file": "crash-zoom.json",
+     "name": "Crash zoom",
+     "project": "street-pov",
+     "text": "The lens punches in on the police car in a fraction of a second while the camera stays put.",
+     "len": 4.0,
+     "preview": "library/previews/tpl-crash-zoom.mp4",
+     "poster": "library/previews/tpl-crash-zoom.jpg",
+     "result": "library/previews/tpl-crash-zoom-result.mp4"
+    },
+    {
+     "id": "breaking-the-surface",
+     "file": "breaking-the-surface.json",
+     "name": "Breaking the surface",
+     "project": "street-pov",
+     "text": "The camera rises out of the water with the shark, using the film's own camera.",
+     "len": 4.0,
+     "preview": "library/previews/tpl-breaking-the-surface.mp4",
+     "poster": "library/previews/tpl-breaking-the-surface.jpg",
+     "result": "library/previews/tpl-breaking-the-surface-result.mp4"
+    }
+   ]
+  },
+  {
+   "id": "camera-angles",
+   "title": "Camera angles",
+   "items": [
+    {
+     "id": "establishing-shot",
+     "file": "establishing-shot.json",
+     "name": "Establishing shot",
+     "project": "someone-talking-about-aliens",
+     "text": "The film's own drone over the farm, so the audience sees where everything is.",
+     "len": 4.0,
+     "preview": "library/previews/tpl-establishing-shot.mp4",
+     "poster": "library/previews/tpl-establishing-shot.jpg",
+     "result": "library/previews/tpl-establishing-shot-result.mp4"
+    },
+    {
+     "id": "over-the-shoulder",
+     "file": "over-the-shoulder.json",
+     "name": "Over the shoulder",
+     "project": "someone-talking-about-aliens",
+     "text": "Behind the reporter's shoulder, looking at the farmer while he talks.",
+     "len": 4.0,
+     "preview": "library/previews/tpl-over-the-shoulder.mp4",
+     "poster": "library/previews/tpl-over-the-shoulder.jpg",
+     "result": "library/previews/tpl-over-the-shoulder-result.mp4"
+    },
+    {
+     "id": "pov-shot",
+     "file": "pov-shot.json",
+     "name": "POV shot",
+     "project": "someone-talking-about-aliens",
+     "text": "Through the news camera, the way its operator sees the farmer.",
+     "len": 4.0,
+     "preview": "library/previews/tpl-pov-shot.mp4",
+     "poster": "library/previews/tpl-pov-shot.jpg",
+     "result": "library/previews/tpl-pov-shot-result.mp4"
+    },
+    {
+     "id": "two-shot",
+     "file": "two-shot.json",
+     "name": "Two-shot",
+     "project": "someone-talking-about-aliens",
+     "text": "The reporter and the farmer side by side in one frame.",
+     "len": 4.0,
+     "preview": "library/previews/tpl-two-shot.mp4",
+     "poster": "library/previews/tpl-two-shot.jpg",
+     "result": "library/previews/tpl-two-shot-result.mp4"
+    },
+    {
+     "id": "close-up",
+     "file": "close-up.json",
+     "name": "Close-up",
+     "project": "someone-talking-about-aliens",
+     "text": "Close on the farmer's face as he speaks.",
+     "len": 4.0,
+     "preview": "library/previews/tpl-close-up.mp4",
+     "poster": "library/previews/tpl-close-up.jpg",
+     "result": "library/previews/tpl-close-up-result.mp4"
+    },
+    {
+     "id": "high-angle",
+     "file": "high-angle.json",
+     "name": "High angle",
+     "project": "someone-talking-about-aliens",
+     "text": "Looks down on the reporter and the farmer from above.",
+     "len": 4.0,
+     "preview": "library/previews/tpl-high-angle.mp4",
+     "poster": "library/previews/tpl-high-angle.jpg",
+     "result": "library/previews/tpl-high-angle-result.mp4"
+    },
+    {
+     "id": "low-angle-hero",
+     "file": "low-angle-hero.json",
+     "name": "Low-angle hero",
+     "project": "someone-talking-about-aliens",
+     "text": "The film's own low angle on the farmer with the barn behind him.",
+     "len": 4.0,
+     "preview": "library/previews/tpl-low-angle-hero.mp4",
+     "poster": "library/previews/tpl-low-angle-hero.jpg",
+     "result": "library/previews/tpl-low-angle-hero-result.mp4"
+    },
+    {
+     "id": "dutch-angle",
+     "file": "dutch-angle.json",
+     "name": "Dutch angle",
+     "project": "someone-talking-about-aliens",
+     "text": "A tilted frame on the farmer as the saucer appears, to make the moment feel wrong.",
+     "len": 4.0,
+     "preview": "library/previews/tpl-dutch-angle.mp4",
+     "poster": "library/previews/tpl-dutch-angle.jpg",
+     "result": "library/previews/tpl-dutch-angle-result.mp4"
+    },
+    {
+     "id": "tilt-up-reveal",
+     "file": "tilt-up-reveal.json",
+     "name": "Tilt-up reveal",
+     "project": "someone-talking-about-aliens",
+     "text": "Starts on the farmer and tilts up to show the saucer over the barn.",
+     "len": 4.0,
+     "preview": "library/previews/tpl-tilt-up-reveal.mp4",
+     "poster": "library/previews/tpl-tilt-up-reveal.jpg",
+     "result": "library/previews/tpl-tilt-up-reveal-result.mp4"
+    },
+    {
+     "id": "pull-back-reveal",
+     "file": "pull-back-reveal.json",
+     "name": "Pull-back reveal",
+     "project": "someone-talking-about-aliens",
+     "text": "Pulls back from the farmer to show the saucer and the whole farm.",
+     "len": 4.0,
+     "preview": "library/previews/tpl-pull-back-reveal.mp4",
+     "poster": "library/previews/tpl-pull-back-reveal.jpg",
+     "result": "library/previews/tpl-pull-back-reveal-result.mp4"
+    }
+   ]
+  },
+  {
+   "id": "speed-ramps",
+   "title": "Speed ramps",
+   "items": [
+    {
+     "id": "slow-motion-hit",
+     "file": "slow-motion-hit.json",
+     "name": "Slow-motion hit",
+     "project": "midnight-courier-2",
+     "text": "The scooter's burnout launch drops into deep slow motion, then back to real time.",
+     "len": 4.0,
+     "preview": "library/previews/tpl-slow-motion-hit.mp4",
+     "poster": "library/previews/tpl-slow-motion-hit.jpg",
+     "result": "library/previews/tpl-slow-motion-hit-result.mp4"
+    },
+    {
+     "id": "ramp-into-the-moment",
+     "file": "ramp-into-the-moment.json",
+     "name": "Ramp into the moment",
+     "project": "midnight-courier-2",
+     "text": "The chase runs fast, then slows right down as the SUV hits the fruit stall.",
+     "len": 4.0,
+     "preview": "library/previews/tpl-ramp-into-the-moment.mp4",
+     "poster": "library/previews/tpl-ramp-into-the-moment.jpg",
+     "result": "library/previews/tpl-ramp-into-the-moment-result.mp4"
+    },
+    {
+     "id": "hang-time",
+     "file": "hang-time.json",
+     "name": "Hang time",
+     "project": "midnight-courier-2",
+     "text": "The scooter hangs in the air over the bridge gap while time almost stops.",
+     "len": 4.0,
+     "preview": "library/previews/tpl-hang-time.mp4",
+     "poster": "library/previews/tpl-hang-time.jpg",
+     "result": "library/previews/tpl-hang-time-result.mp4"
+    },
+    {
+     "id": "freeze-frame",
+     "file": "freeze-frame.json",
+     "name": "Freeze frame",
+     "project": "midnight-courier-2",
+     "text": "The landing freezes completely for a moment, then bursts back to speed.",
+     "len": 4.0,
+     "preview": "library/previews/tpl-freeze-frame.mp4",
+     "poster": "library/previews/tpl-freeze-frame.jpg",
+     "result": "library/previews/tpl-freeze-frame-result.mp4"
+    },
+    {
+     "id": "speed-burst",
+     "file": "speed-burst.json",
+     "name": "Speed burst",
+     "project": "midnight-courier-2",
+     "text": "Starts slow, then jumps to fast motion through the tunnel.",
+     "len": 4.0,
+     "preview": "library/previews/tpl-speed-burst.mp4",
+     "poster": "library/previews/tpl-speed-burst.jpg",
+     "result": "library/previews/tpl-speed-burst-result.mp4"
+    },
+    {
+     "id": "ease-to-a-stop",
+     "file": "ease-to-a-stop.json",
+     "name": "Ease to a stop",
+     "project": "midnight-courier-2",
+     "text": "The action slows smoothly to a stop by the clock tower.",
+     "len": 4.0,
+     "preview": "library/previews/tpl-ease-to-a-stop.mp4",
+     "poster": "library/previews/tpl-ease-to-a-stop.jpg",
+     "result": "library/previews/tpl-ease-to-a-stop-result.mp4"
+    }
+   ]
+  }
+ ]
+}

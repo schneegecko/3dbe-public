@@ -1,0 +1,59 @@
+/* handbook.pdf: light pages for printing, the dark Nebula colour only on the cover; orange and blue as in the app. */
+@page { size: A4; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font: 10.5pt/1.5 'Segoe UI', 'Inter', system-ui, sans-serif; color: #1c2133; }
+a { color: #2f56b8; text-decoration: none; }
+b { color: #0b1020; }
+.brand { display: inline-flex; align-items: center; gap: 8px; }
+.brand img { width: 30px; height: 30px; border-radius: 6px; }
+.brand .bt { display: flex; flex-direction: column; gap: 2px; line-height: 1; }
+.brand b { font: 700 15pt/1 'Space Grotesk', 'Segoe UI', sans-serif; color: inherit; }
+.brand i { font: 600 7pt/1 Consolas, monospace; font-style: normal; letter-spacing: .14em; text-transform: uppercase; opacity: .65; }
+
+.cover { break-after: page; height: 255mm; background: #0b1020; color: #eef1fa; border-radius: 6mm; padding: 16mm 14mm; display: flex; flex-direction: column;
+  background-image: radial-gradient(circle at 1px 1px, rgb(160 175 255 / .12) 1px, transparent 0), radial-gradient(500px 300px at 85% 0%, rgb(120 150 255 / .25), transparent 70%); background-size: 18px 18px, auto; }
+.cv-t { font: 700 34pt/1.1 'Space Grotesk', 'Segoe UI', sans-serif; margin: 18mm 0 4mm; color: #fff; }
+.cv-s { font-size: 14pt; margin: 0; color: #ffb36b; }
+.cv-v { font: 11pt Consolas, monospace; color: #aab3cc; margin: 4mm 0 10mm; }
+.cv-img { width: 100%; border-radius: 3mm; border: 1px solid #243052; }
+.cv-f { margin-top: auto; font-size: 9pt; color: #aab3cc; }
+
+.tocp { break-after: page; }
+.toc-h { font: 700 22pt 'Space Grotesk', 'Segoe UI', sans-serif; margin: 0 0 5mm; color: #0b1020; }
+ol.toc { list-style: none; margin: 0; padding: 0; }
+ol.toc li a { display: flex; align-items: baseline; gap: 4px; color: #1c2133; }
+ol.toc li.l1 { margin-top: 2.2mm; font-weight: 700; font-size: 10.5pt; }
+ol.toc li.l2 { margin-left: 6mm; font-size: 9.5pt; color: #444b63; }
+ol.toc .dots { flex: 1; border-bottom: 1px dotted #b6bcd0; transform: translateY(-3px); }
+ol.toc .pn { font-family: Consolas, monospace; min-width: 7mm; text-align: right; }
+
+.chapter { break-before: page; }
+h1 { font: 700 22pt/1.2 'Space Grotesk', 'Segoe UI', sans-serif; color: #0b1020; margin: 0 0 5mm; padding-bottom: 3mm; border-bottom: 2.5px solid #ff9a3c; }
+h2 { font: 700 14pt/1.25 'Space Grotesk', 'Segoe UI', sans-serif; color: #0b1020; margin: 7mm 0 2mm; break-after: avoid; }
+h3 { font: 700 11.5pt 'Segoe UI', sans-serif; margin: 5mm 0 2mm; break-after: avoid; }
+p { margin: 2.2mm 0; orphans: 3; widows: 3; }
+code { font: 9pt Consolas, 'Cascadia Mono', monospace; background: #eef1f8; border: 1px solid #d9deea; border-radius: 3px; padding: 0 3px; color: #8a3d00; }
+ul, ol { padding-left: 6mm; margin: 2mm 0; }
+li { margin: 1mm 0; }
+.tw { margin: 3mm 0; break-inside: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 9.3pt; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th, td { text-align: left; vertical-align: top; padding: 1.6mm 2.4mm; border: 1px solid #d9deea; }
+th { background: #182036; color: #fff; font-weight: 600; }
+th b, th a { color: #fff; }
+tbody tr:nth-child(even) td { background: #f5f7fb; }
+.note { margin: 4mm 0; padding: 3mm 4mm; border-left: 3px solid #ff9a3c; background: #fff4e8; break-inside: avoid; }
+.code { margin: 3mm 0; border: 1px solid #243052; border-radius: 2mm; overflow: hidden; break-inside: avoid; }
+.code-bar { background: #182036; color: #aab3cc; font: 7.5pt Consolas, monospace; padding: 1mm 3mm; text-transform: uppercase; letter-spacing: .1em; }
+pre { margin: 0; padding: 2.5mm 3mm; background: #0b1020; white-space: pre-wrap; word-break: break-all; }
+pre code { background: none; border: 0; padding: 0; color: #eef1fa; font-size: 9pt; }
+ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 3mm 0; }
+ol.steps li { counter-increment: s; display: flex; gap: 2.5mm; align-items: flex-start; margin: 1.4mm 0; break-inside: avoid; }
+ol.steps li::before { content: counter(s); flex: none; width: 5mm; height: 5mm; border-radius: 50%; background: #2f66d8; color: #fff; font: 700 8pt/5mm 'Segoe UI', sans-serif; text-align: center; }
+ol.steps .tx { flex: 1; }
+ol.steps .box { flex: none; width: 3.6mm; height: 3.6mm; border: 1.2px solid #6f7ca3; border-radius: 1mm; margin-top: .8mm; margin-left: auto; }
+figure { margin: 4mm 0; break-inside: avoid; }
+figure img { display: block; max-width: 100%; max-height: 120mm; margin: 0 auto; border-radius: 2mm; border: 1px solid #c9cfdf; }
+figcaption { font-size: 8.8pt; color: #555c72; margin-top: 1.5mm; text-align: center; }
