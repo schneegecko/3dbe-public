@@ -4,7 +4,7 @@ accent: Vom ZIP zur ersten Kamerafahrt
 kicker: 3DBE · 3D BLOCKOUT EDITOR · WINDOWS
 lead: Diese Anleitung bringt dich in etwa zehn Minuten vom entpackten Ordner zum ersten exportierten Blockout-Video. Du brauchst kein Entwicklerwissen. Alles, was 3DBE zum Laufen braucht, liegt im Paket.
 foot: 3DBE Schnellstart
-meta: Stand = 18. Dezember 2026 | Version = 0.18.0 | Für = Einsteiger
+meta: Stand = 18. Dezember 2026 | Version = 0.18.1 | Für = Einsteiger
 cover: media/themes/editor-nebula.png
 ---
 

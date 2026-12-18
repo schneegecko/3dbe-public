@@ -501,7 +501,7 @@ A motion video becomes a **motion reference**, a voicesheet a **speaking referen
 
 | | Tein | Higgsfield | Magnific | Topview | ComfyUI (local) |
 |---|---|---|---|---|---|
-| models | Seedance 2.5, HappyWan Standard, HappyWan Prime | Seedance 2.5, Happy Wan, Happy Wan Prime | Seedance 2.5, HappyWan, HappyWan Prime | Seedance 2.5 | MiniMax H3, on your own graphics card |
+| models | Seedance 2.5, HappyWan Standard, HappyWan Prime | Seedance 2.5, Happy Wan, Happy Wan Prime | Seedance 2.5, HappyWan, HappyWan Prime | Seedance 2.5, HappyWan, HappyWan Prime | MiniMax H3, on your own graphics card |
 | how you connect | API key | sign-in in the browser | sign-in in the browser | user ID and API key | address of your ComfyUI |
 | unit of the price | US dollars | plan credits | account credits | API credits | none (your own computer) |
 | draft | 480p | 480p | 480p | 480p | 480p |
@@ -512,7 +512,7 @@ A motion video becomes a **motion reference**, a voicesheet a **speaking referen
 | sound references | up to 10, 30 s each | up to 10 | up to 10, 30 s each | none | none |
 | prompt length | no limit set | no limit set | 30,000 characters | about 5,000 characters | no limit set |
 
-**HappyWan** (all three services that offer it): 4 to 45 s, up to 10 reference videos with 45 s in all, references named in words ("video 1"), no draft and no finalize: its 480p run is the result. The price is only taken live at Higgsfield and Magnific; without it nothing is sent. The model field on the draft page picks it; models without a real blockout run are marked *untested*.
+**HappyWan** (Tein, Higgsfield, Magnific and Topview): 4 to 45 s, up to 10 reference videos with 45 s in all, references named in words ("video 1"), no draft and no finalize: its 480p run is the result. The price is only taken live at Higgsfield, Magnific and Topview (Topview's own credit estimate); without it nothing is sent. At Topview the blockout is the only reference video and the tags stay <<<Video1>>>. The model field on the draft page picks it; models without a real blockout run are marked *untested*.
 
 A sixth entry, **OpenArt**, can be signed in, but sending to it still goes by [export package](#export): you upload the files in OpenArt yourself.
 

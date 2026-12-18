@@ -13,16 +13,18 @@ test('D158 the lists: Higgsfield and Magnific offer HappyWan with the blockout a
   const L = Object.fromEntries((await b.api('/api/providers')).json.providers.map((p) => [p.id, p.models.map((m) => m.id + (m.tested ? '*' : ''))]));
   assert.deepEqual(L.higgsfield, ['seedance_2_5*', 'happy_wan', 'happy_wan_prime']);
   assert.deepEqual(L.magnific, ['bytedance-seedance-pro-2.5', 'happy-wan', 'happy-wan-prime']);
-  assert.deepEqual(L.topview, ['seedance-2-5']); assert.deepEqual(L.openart, ['seedance-2-5']); assert.deepEqual(L.comfyui, ['minimax-h3']);
+  assert.deepEqual(L.topview, ['Seedance 2.5', 'HappyWan', 'HappyWan Prime'], 'D160: Topview offers HappyWan too'); assert.deepEqual(L.openart, ['seedance-2-5']); assert.deepEqual(L.comfyui, ['minimax-h3']);
   for (const p of (await b.api('/api/providers')).json.providers) for (const m of p.models) if (m.family === 'happywan') { assert.equal(m.takesVideoRef, true); assert.equal(m.finalize, false); assert.equal(m.tested, null); }
 });
 
 test('D158 a HappyWan run as Higgsfield and Magnific would get it: the model, 480p, the blockout as video reference, references in words', { timeout: 60000 }, async (t) => {
   const b = await startBridge(); t.after(() => b.stop());
-  for (const [prov, model] of [['higgsfield', 'happy_wan'], ['magnific', 'happy-wan-prime']]) {
+  for (const [prov, model] of [['higgsfield', 'happy_wan'], ['magnific', 'happy-wan-prime'], ['topview', 'HappyWan']]) {
     const { id } = await makeDraft(b, { seconds: 8 }); assert.equal((await approve(b, id, prov, { model })).status, 200);
-    const dr = (await b.api(`/api/drafts/${id}/dry-run?provider=${prov}`)).json, a = prov === 'higgsfield' ? dr.mcp.arguments.params : dr.mcp.arguments;
+    const dr = (await b.api(`/api/drafts/${id}/dry-run?provider=${prov}`)).json, a = prov === 'higgsfield' ? dr.mcp.arguments.params : prov === 'magnific' ? dr.mcp.arguments : null;
     if (prov === 'higgsfield') { assert.equal(a.model, 'happy_wan'); assert.equal(a.mode, 'generate'); assert.equal(a.resolution, '480p'); assert.ok(!('draft' in a)); assert.equal(a.medias[0].role, 'video_references'); }
+    else if (prov === 'topview') { const tb = dr.rest.body; assert.equal(tb.model, 'HappyWan'); assert.equal(tb.resolution, 480); assert.equal(tb.inputVideos[0].name, 'Video1');
+      assert.match(tb.prompt, /^<<<Video1>>> is a coarse-blockout/, 'Topview keeps its own tag spelling'); const q = (await b.api(`/api/drafts/${id}/quote?provider=topview&model=HappyWan`)).json; assert.equal(q.amount, null); assert.match(q.source, /named no price/); continue; }
     else { assert.equal(a.slug, 'happy-wan-prime'); assert.equal(a.resolution, '480p'); assert.ok(!('promptMode' in a)); assert.equal(a.references[0].type, 'video'); }
     assert.match(a.prompt, /^video 1 is a coarse-blockout/); assert.match(a.prompt, /past image 1\./);
     const q = (await b.api(`/api/drafts/${id}/quote?provider=${prov}&model=${model}`)).json;
@@ -38,5 +40,5 @@ test('D158 the model is in the manifest hash for every provider: a model changed
     const st = (await b.api(`/api/drafts/${id}`)).json, r = await b.api(`/api/drafts/${id}/send`, 'POST', { confirm: 'send', provider: prov, quote: q.quoteId, approval: st.approvalHash });
     assert.equal(r.status, 409, prov + ' ' + JSON.stringify(r.json)); assert.match(r.json.error, /differs now in: .*the model/);
   }
-  const { id } = await makeDraft(b, { seconds: 8 }); const r = await approve(b, id, 'topview', { model: 'happy_wan' }); assert.equal(r.status, 400, 'Topview does not offer HappyWan');
+  const { id } = await makeDraft(b, { seconds: 8 }); const r = await approve(b, id, 'topview', { model: 'happy_wan' }); assert.equal(r.status, 400, 'Topview names it "HappyWan", not happy_wan');
 });

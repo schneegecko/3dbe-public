@@ -514,7 +514,7 @@ A motion video becomes a **motion reference**, a voicesheet a **speaking referen
 
 **Models.** Next to the provider the draft has a model field. Tein offers Seedance 2.5 (the default), HappyWan Standard and HappyWan Prime. HappyWan takes 4 to 45 s, names references in words ("video 1", "image 1"), bills the output seconds plus every second of reference video, and has no finalize: its 480p run is the result. A model marked *untested* has not had a real blockout run yet.
 
-Higgsfield, Topview, Magnific, OpenArt and ComfyUI come with the editor in `plugins/dev/`. Their pages are in [the full handbook](../../plugins/dev/docs/handbook/HANDBOOK.md).
+Higgsfield, Magnific and Topview offer HappyWan as well. Higgsfield, Topview, Magnific, OpenArt and ComfyUI come with the editor in `plugins/dev/`. Their pages are in [the full handbook](../../plugins/dev/docs/handbook/HANDBOOK.md).
 
 ## Tein
 

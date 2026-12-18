@@ -8,6 +8,18 @@ The tags v0.1.5-fork.1 to v0.1.5-fork.9 before it stay as they are.
 
 ## Unreleased
 
+## 0.18.1 - 2026-12-18
+
+Topview offers HappyWan too (D160).
+
+### Added
+- Topview: HappyWan and HappyWan Prime next to Seedance 2.5, by their display names on Topview's Omni Reference API.
+  The blockout is the one reference video; tags stay `<<<Video1>>>`; up to 45 s; no finalize.
+
+### Changed
+- Topview's price is read live from its own credit estimate for every Topview model (Seedance 2.5 used a saved rate);
+  a HappyWan run without a live price is not sent.
+
 ## 0.18.0 - 2026-12-18
 
 Every video service in one edition, a model choice per service with HappyWan next to Seedance 2.5, and a new About page.

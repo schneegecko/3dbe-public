@@ -56,16 +56,27 @@ async function upload(file, type) {
   const ok = await api('/v1/upload/check', { query: { fileId: cred.fileId } }); if (!(ok === true || String(ok) === 'true')) throw new Error('Topview could not confirm the upload.');
   return cred.fileId;
 }
+// D160 (Christian, 18.12.2026): HappyWan and HappyWan Prime through the same Omni Reference endpoint, by their display names
+// (docs.topview.ai, Omni Reference usage guide, read 18.12.2026: up to 10 reference videos, 45 s in all, 2-45 s, prompt up to
+// 20,000 characters, tags <<<Video1>>>). This adapter sends the blockout as the one video, as for Seedance. No finalize. The price
+// comes live from POST /v1/agent/topview/generation/credit/estimate (free); without it a HappyWan run is not sent.
+const HW = { HappyWan: 'HappyWan', 'HappyWan Prime': 'HappyWan Prime' }, isHW = (m) => Object.prototype.hasOwnProperty.call(HW, String(m || ''));
+export const MODELS = [
+  { id: MODEL, label: 'Seedance 2.5', family: 'seedance', takesVideoRef: true, maxSecs: 30, resolutions: ['480p', '720p'], tested: null, source: 'Topview API, Omni Reference, model "Seedance 2.5"' },
+  ...Object.keys(HW).map((id) => ({ id, label: id, family: 'happywan', takesVideoRef: true, maxSecs: 45, resolutions: ['480p'], draftRes: '480p', finalize: false, tested: null,
+    limits: { secs: [4, 45], images: 50, videos: 1, audios: 0, audioSecs: null, promptChars: 20000 }, source: 'Topview API, Omni Reference, model "' + id + '" (docs.topview.ai, 18.12.2026); price from credit/estimate' })),
+];
+const ESTIMATE = '/v1/agent/topview/generation/credit/estimate';
 function body(job, vid, imgs) {
-  return { model: MODEL, prompt: job.prompt, ...(imgs.length ? { inputImages: imgs.map((fileId, i) => ({ fileId, name: 'Image' + (i + 1) })) } : {}), ...(vid ? { inputVideos: [{ fileId: vid, name: 'Video1' }] } : {}), aspectRatio: '16:9', resolution: 480, duration: job.secs, generatingCount: 1 };
+  return { model: isHW(job.model) ? job.model : MODEL, prompt: job.prompt, ...(imgs.length ? { inputImages: imgs.map((fileId, i) => ({ fileId, name: 'Image' + (i + 1) })) } : {}), ...(vid ? { inputVideos: [{ fileId: vid, name: 'Video1' }] } : {}), aspectRatio: '16:9', resolution: 480, duration: job.secs, generatingCount: 1 };
 }
 
 export const adapter = {
-  id: 'topview', label: 'Topview', unit: 'credits', mode: 'api', plans: null, credit: null,
+  id: 'topview', label: 'Topview', unit: 'credits', mode: 'api', plans: null, credit: null, models: MODELS /* D160 */,
   draft: { resolution: '480p' }, finalizeTo: [],
   limits: { secs: [4, 30], images: 30, videos: 1, audios: 0, audioSecs: null, promptChars: 5000 },
   tags: { video: (n = 1) => '<<<Video' + n + '>>>' /* fork (D136): a second video is refused by its limits (videos: 1), the tag is only spelled */, image: (n) => '<<<Image' + n + '>>>', audio: () => null },
-  hint: 'Topview renders Seedance 2.5 at 720p at most. A draft here is 480p and cannot be finalized to 1080p: a sharper version is a new 720p take or an upscale in the Topview app. The API takes no sound references and bills the API credit wallet, not Ultra credits.',
+  hint: 'Topview offers Seedance 2.5 and HappyWan (Standard, Prime); the price is Topview\'s own estimate. Seedance 2.5 renders at 720p at most. A draft here is 480p and cannot be finalized to 1080p: a sharper version is a new 720p take or an upscale in the Topview app. The API takes no sound references and bills the API credit wallet, not Ultra credits.',
   idem: (id) => 's3dbe-' + id + '-' + Date.now().toString(36),
 
   // fork.8 (D76): `from` tells Settings where the key comes from; only an editor-saved key can be removed there. Never the key itself.
@@ -73,8 +84,12 @@ export const adapter = {
   // the balance is the API credit wallet (remainCredit), not the Ultra credits of the app
   async check() { try { const r = await api('/user/credit/detail'), c = r && typeof r === 'object' ? r.remainCredit ?? r.credit : r; return { ok: true, balance: typeof c === 'number' ? c : Number(c) || null }; } catch (e) { return { ok: false, reason: String(e.message || e) }; } },
 
-  async price({ secs, frames, kind = 'draft' }) {
+  async price({ secs, frames, refSecs = 0, kind = 'draft', model = MODEL }) {
     if (kind === 'finalize') return { amount: null, unit: 'credits', estimate: true, live: false, source: 'Topview cannot finalize a draft.' };
+    const m = isHW(model) ? model : MODEL, ref = !frames && +refSecs > 0;   // D160: Topview's own estimate, for every model
+    try { const r = await api(ESTIMATE, { method: 'POST', json: { taskType: 'omni_reference', model: m, resolution: 480, aspectRatio: '16:9', duration: secs, count: 1, hasReferenceVideo: ref }, timeout: 15000 }), c = r && (r.estimatedPayableCredits ?? r.estimatedCredits);
+      if (typeof c === 'number' && isFinite(c)) return { amount: c, unit: 'credits', estimate: true, live: true, source: 'Topview credit estimate, read live (' + m + ', 480p, ' + secs + ' s' + (ref ? ', with the blockout as reference video' : '') + '). The real cost is on the task.' }; } catch (e) {}
+    if (isHW(model)) return { amount: null, unit: 'credits', estimate: true, live: false, source: 'Topview named no price for ' + model + '. Connect Topview; without a live price nothing is sent.' };
     return { amount: +((frames ? SAVED.image : SAVED.video) * secs).toFixed(2), unit: 'credits', estimate: true, live: false, source: 'Not read live (the Topview API has no price call for Seedance 2.5): ' + SAVED.note + '. The real cost is on the job.' };
   },
 
@@ -86,11 +101,12 @@ export const adapter = {
 
   async submit(job, on) {
     if (typeof on.paid !== 'function') throw new Error('This send has no guard for its paid request. Nothing was sent.');
+    if (isHW(job.model) && !(job.quoted && typeof job.quoted.amount === 'number')) throw new Error('Topview named no price for ' + job.model + ' when you confirmed, so it was not sent. Look at the price again. Nothing was charged.');   // D160
     if (job.audios.length) throw new Error('Topview\'s API takes no sound references. Remove them or choose another provider. Nothing was sent.');
     let vid = null; const imgs = [];
     if (job.video) { on.status('upload', 'Uploading the blockout to Topview'); vid = await upload(job.video.file, job.video.type); }
     for (const r of job.images) { on.status('upload', r.sheet ? 'Uploading the frames sheet to Topview' : 'Uploading ' + r.tag + ' to Topview'); imgs.push(await upload(r.file, r.type)); }
-    on.status('generate', 'Starting the Seedance 2.5 draft');
+    on.status('generate', isHW(job.model) ? 'Starting the ' + job.model + ' run' : 'Starting the Seedance 2.5 draft');
     // fork (D120, ADR 0018 R3): the guard directly before the one paid request; its end is a type. Refused only for an answer Topview gave as a refusal.
     // round 4 (F4): the credentials are read BEFORE the guard; between the guard and the request nothing is awaited, and the request ends with the attempt's deadline
     const c = await creds(); if (!c) throw new Error('Topview is not connected on this computer. Set it up in Settings, Video platforms. Nothing was charged.'); const json = body(job, vid, imgs);

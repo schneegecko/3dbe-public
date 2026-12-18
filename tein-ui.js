@@ -7,7 +7,7 @@ import { pluginUi } from './plugin-ui.js';   // ADR 0021: the video platforms of
 // fork (D74): "Video platforms" replaced "Tein": the Tein box stays here, the other platforms come from a plugin's browser module (ADR 0021, plugin-ui.js), loaded with the styles.
 // The API key goes from the field straight to the local bridge (macOS Keychain) and the field is emptied; this page only ever knows { set, last4, store, test }.
 // Every change fires window 'tein-key' with the new status so all badges update (the draft page listens too).
-const BR = (window.BRIDGE_URL || 'http://127.0.0.1:5812'), VERSION = '3DBE · 3D Blockout Editor 0.18.0';   // fork: name (D16)
+const BR = (window.BRIDGE_URL || 'http://127.0.0.1:5812'), VERSION = '3DBE · 3D Blockout Editor 0.18.1';   // fork: name (D16)
 const api = async (path, method = 'GET', body) => { const r = await fetch(BR + path, { method, headers: body != null ? { 'content-type': 'application/json' } : undefined, body: body == null ? undefined : JSON.stringify(body) }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'The local helper answered ' + r.status); return j; };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const KEY_RE = /^sk_(live|test)_[0-9a-f]{64}$/;

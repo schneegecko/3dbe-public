@@ -16,7 +16,7 @@ test('D159 style H: family happywan, its parts in order, the blockout for camera
   const t = PS.styleText(h, { skill: 'SK', blocks: 'BL', rules: 'RU', anatomy: 'AN' }), heads = ['SHOT:', 'CAMERA AND SPACE FROM @video1:', 'REFERENCES:', 'FIRST FRAME:', 'PEOPLE:', 'LIGHT AND LOOK:', 'SPOKEN WORDS:', 'SOUND:', 'THE TAKE IS WRONG IF:'];
   let at = -1; for (const x of heads) { const i = t.indexOf('\n' + x); assert.ok(i > at, x + ' in order'); at = i; }
   assert.match(t, /gives the camera and the layout of the room and nothing else/); assert.ok(t.includes('"0 to 3.7 s:'), 'the beat lines the helper cuts by'); assert.ok(t.includes(PS.SHARED_RULES));
-  assert.match(t, /"video 1", "image 1", "audio 1"/, 'it says how the tags go out');
+  assert.match(t, /"video 1", "image 1", "audio 1" at Tein, Higgsfield and Magnific, as <<<Video1>>> at Topview/, 'it says how the tags go out (D160: Topview keeps its own spelling)');
   assert.equal(translateTags('@video1 camera, @image1 face.', viewOf(tein, modelOf(tein, 'happywan-standard'))), 'video 1 camera, image 1 face.');
 });
 

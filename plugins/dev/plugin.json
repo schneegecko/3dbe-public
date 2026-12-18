@@ -1,6 +1,6 @@
 {
   "id": "dev",
   "name": "3DBE dev",
-  "version": "0.18.0",
+  "version": "0.18.1",
   "coreRange": ">=0.18.0 <0.19.0"
 }

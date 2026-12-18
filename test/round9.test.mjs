@@ -273,7 +273,7 @@ test('budgets and marks (AK90): the start layer within 150 KiB, ui-skin.css unto
   assert.ok(start <= 150 * 1024, 'start layer ' + start); assert.ok(size('ui-skin.css') <= 12 * 1024, 'ui-skin.css ' + size('ui-skin.css'));
   assert.match(read('theme-ui.js'), /CSS_V = '21'/); assert.match(read('theme-ui.js'), /SKIN_V = '3'/); assert.match(read('shell.js'), /CSS_V = '14'/);   // round 10
   for (const f of ['build.html', 'generations.html']) { assert.match(read(f), /theme\.css\?v=19/); assert.match(read(f), /theme-pages\.css\?v=19/); assert.match(read(f), /rel="icon"[^>]*favicon-32\.png/); }
-  assert.match(read('package.json'), /"version": "0\.18\.0"/); assert.match(read('tein-ui.js'), /0\.18\.0/);   // round 11 (was round 10) assert.match(read('CHANGELOG.md'), /## 0\.1\.5-fork\.7 - 2026-11-21/);
+  assert.match(read('package.json'), /"version": "0\.18\.1"/); assert.match(read('tein-ui.js'), /0\.18\.1/);   // round 11 (was round 10) assert.match(read('CHANGELOG.md'), /## 0\.1\.5-fork\.7 - 2026-11-21/);
   assert.match(read('tein-ui.js'), /fork \(D71\)/, 'tein-ui.js marks the gear change');
   const th = read('theme.css'); for (const k of ['--pb-cam', '--pb-view', '--tb-scn']) assert.ok(th.includes(k + ':'), 'theme.css token ' + k);
   assert.doesNotMatch(read('tools-ui.js'), /pbMore|'More: the camera aids/, 'no More in the page bar');

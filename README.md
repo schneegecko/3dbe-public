@@ -67,7 +67,7 @@ Pick the service in the draft, and the model next to it. The price is shown befo
 |---|---|---|---|
 | **Tein** (default) | Seedance 2.5, HappyWan Standard, HappyWan Prime | API key | [tein.ai](https://tein.ai/r/ukmp9bwe) · affiliate link |
 | **Higgsfield** | Seedance 2.5, Happy Wan, Happy Wan Prime | sign in, plan credits | [higgsfield.ai](https://higgsfield.ai/?fpr=christian-d53bf8) · affiliate link |
-| **Topview** | Seedance 2.5 | user ID and API key | [topview.ai](https://www.topview.ai/refer/d69318d69097) · affiliate link |
+| **Topview** | Seedance 2.5, HappyWan, HappyWan Prime | user ID and API key | [topview.ai](https://www.topview.ai/refer/d69318d69097) · affiliate link |
 | **Magnific** | Seedance 2.5, HappyWan, HappyWan Prime | sign in, account credits | [magnific.com](https://referral.magnific.com/mzZHm8G) · affiliate link |
 | **OpenArt** | Seedance 2.5 | sign in; you upload the export package yourself | [openart.ai](https://openart.ai) |
 | **ComfyUI** | MiniMax H3, on your own GPU | local address | free; the setup builds on [SECourses](https://www.youtube.com/@SECourses) and [Aitrepreneur](https://www.youtube.com/@Aitrepreneur) |
