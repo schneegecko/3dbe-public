@@ -1,0 +1,13 @@
+# Not keys, checked by hand (D152, D157): names of settings, keyboard shortcuts and the placeholders of the stand-in servers.
+lucia-ui.js:generic-api-key:11
+test/round10.test.mjs:generic-api-key:50
+test/theme.test.mjs:generic-api-key:406
+plugins/dev/test/d120.test.mjs:generic-api-key:293
+plugins/dev/test/round10.test.mjs:generic-api-key:100
+plugins/dev/test/round10.test.mjs:generic-api-key:124
+plugins/dev/test/round10.test.mjs:generic-api-key:126
+plugins/dev/test/round10.test.mjs:generic-api-key:154
+plugins/dev/test/round10.test.mjs:generic-api-key:407
+plugins/dev/test/round10.test.mjs:generic-api-key:453
+plugins/dev/test/round10.test.mjs:generic-api-key:455
+plugins/dev/test/round10.test.mjs:generic-api-key:482

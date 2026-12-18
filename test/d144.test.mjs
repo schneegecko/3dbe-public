@@ -55,8 +55,9 @@ test('0.14.1 the Windows package carries no private folder: the handbook is clea
   const PRIVATE = new RegExp(['vl Drop' + 'box', 'D' + 'örre', 'schneegecko' + '@'].join('|'));   // in parts: make-public's tripwire reads this file too
   for (const f of ['docs/de/HANDBUCH_de.md', 'docs/de/lesefassung/HANDBUCH_de.html']) assert.doesNotMatch(rd(f), PRIVATE, f);
   const p = rd('tools/pack-windows.mjs');
-  assert.ok(p.includes(`const PRIVATE = new RegExp(['vl Drop' + 'box', 'D' + 'örre', 'schneegecko' + '@', 'claude' + '-memory', '_claude_shared' + '_knowledge_'].join('|'));`), 'the patterns of make-public, spelled in parts (D154: the two private folders too)');
-  assert.match(p, /const p = PRIVATE\.exec\(t\); if \(p\) bad\.push\('private path or name in '/);
+  assert.ok(p.includes(`const PRIVATE = new RegExp(['vl Drop' + 'box', 'D' + 'örre', 'schneegecko' + '@'].join('|'));`), 'the patterns of make-public, spelled in parts');
+  assert.ok(p.includes(`const PRIVATE_CORE = new RegExp(['claude' + '-memory', '_claude_shared' + '_knowledge_'].join('|'));`), 'D154: the two private folders');
+  assert.match(p, /const p = PRIVATE\.exec\(t\) \|\| PRIVATE_CORE\.exec\(t\); if \(p\) bad\.push\('private path or name in '/, 'D157: they stop the one package');
   for (const d of ['docs/de/lesefassung/HANDBUCH_de.pdf', 'tools/make-public.mjs', 'tools/pack-windows.mjs']) assert.ok(p.includes(`'${d}'`), d + ' stays out of the package');
 });
 

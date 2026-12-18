@@ -83,7 +83,7 @@ function promptIn(o) { let best = ''; const walk = (x) => { if (typeof x === 'st
 for (const id of ['s', 'd', 'j', 'c']) test(`AK10 through the helper, style ${id.toUpperCase()}: the instruction in the message, no marking, the style saved, tags for Tein, the window`, { timeout: 120000 }, async (t) => {
   const P = project(id), log = path.join(os.tmpdir(), 's3dbe-style-fake-' + id + '-' + process.pid + '.log');
   const b = await startBridge({ PROMPT_WRITER: 'claude', BRIDGE_CLAUDE: FAKE, FAKE_HELPER_RESULT: FIXTURE[id], FAKE_LOG: log }); t.after(async () => { await b.stop(); P.remove(); fs.rmSync(log, { force: true }); });
-  if (id === 's') { const r = await b.api('/api/prompt-styles'); assert.equal(r.status, 200); assert.deepEqual(r.json.styles.map((s) => s.id), ['s', 'd', 'j', 'c']); assert.equal(r.json.default, 's'); }
+  if (id === 's') { const r = await b.api('/api/prompt-styles'); assert.equal(r.status, 200); assert.deepEqual(r.json.styles.map((s) => s.id), ['s', 'd', 'j', 'c', 'h'] /* D159: HappyWan's style too */); assert.equal(r.json.default, 's'); }
   const r0 = await b.api('/api/drafts', 'POST', { page: `projects/${P.pid}/index.html`, projectId: P.pid, look: 'neutral', chars: 'pill', style: 's', take: { seconds: 12, fps: 24 }, directions: { general: '', scenes: [{ name: 'The yard', at: 3, subject: 'Farmer', notes: 'He looks up at the sky.' }, { name: 'The barn', at: 9, subject: 'Saucer', notes: 'The saucer rises over the roof.' }] }, project: {} });
   assert.equal(r0.status, 200, JSON.stringify(r0.json)); const did = r0.json.id; b.made.push(did);
   let st = (await b.api(`/api/drafts/${did}/prompt`, 'POST', { style: id })).json;   // the write call's style wins over request.json's

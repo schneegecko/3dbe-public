@@ -7,7 +7,9 @@ date: 23 November 2026
 
 # About this handbook
 
-3DBE is a 3D blockout editor. You direct an exact camera move in a rough 3D scene. The editor turns it into a grey reference video, the **blockout**. A video model such as Seedance 2.5 gets the blockout as its camera reference and follows the move instead of guessing it.
+3DBE is a 3D blockout editor. You direct an exact camera move in a rough 3D scene. The editor turns it into a grey reference video, the **blockout**. A video model such as Seedance 2.5 or HappyWan gets the blockout as its camera reference and follows the move instead of guessing it.
+
+3DBE sends through Tein, Higgsfield, Topview and Magnific, hands an export package to OpenArt or any other service, and renders locally with ComfyUI. More platforms can be added on request: open an issue on GitHub. The 9-minute [walkthrough on YouTube](https://youtu.be/FXjqFfzw9Yo) shows the whole way from one sentence to a film.
 
 This handbook covers version **0.12.0** of the vio edition. It was checked against the running app and its code on 23 November 2026. Every picture comes from that version.
 
@@ -510,7 +512,9 @@ A motion video becomes a **motion reference**, a voicesheet a **speaking referen
 | sound references | up to 10, 30 s each |
 | prompt length | no limit set |
 
-The plugin **3DBE dev** adds further providers next to Tein; its repository has their pages.
+**Models.** Next to the provider the draft has a model field. Tein offers Seedance 2.5 (the default), HappyWan Standard and HappyWan Prime. HappyWan takes 4 to 45 s, names references in words ("video 1", "image 1"), bills the output seconds plus every second of reference video, and has no finalize: its 480p run is the result. A model marked *untested* has not had a real blockout run yet.
+
+Higgsfield, Topview, Magnific, OpenArt and ComfyUI come with the editor in `plugins/dev/`. Their pages are in [the full handbook](../../plugins/dev/docs/handbook/HANDBOOK.md).
 
 ## Tein
 
@@ -633,7 +637,7 @@ For anything else, take a screenshot of the black window and of the page. The fo
 | **Lucia** | the assistant in the editor; runs on your own Claude Code |
 | **Paid sending** | the switch next to the send button; off at every start and after every send |
 | **pill** | the smooth capsule that stands for a person in the blockout |
-| **provider** | the service that makes the video: Tein, or a provider that the plugin 3DBE dev adds |
+| **provider** | the service that makes the video: Tein, Higgsfield, Topview, Magnific, OpenArt (export package) or ComfyUI (local) |
 | **take** | the film of up to 30 seconds in a scene |
 | **take window** | the part of the take that is rendered, priced and sent; the blue band on the ruler |
 | **voicesheet** | a video of a character with sound; 3DBE takes the voice and a still from it |

@@ -22,9 +22,10 @@ The switch is off at every start and jumps back to off after every send. One pus
 
 | Provider | Unit | What is billed |
 |---|---|---|
-| Tein | US dollars | the seconds of the blockout, of every reference video and of the result |
+| Tein, Seedance 2.5 | US dollars | the seconds of the blockout, of every reference video and of the result |
+| Tein, HappyWan | US dollars | the seconds of the result plus the seconds of the blockout and of every reference video, at the 480p rate |
 
-The plugin **3DBE dev** adds further providers; its repository has their pages.
+Higgsfield, Topview, Magnific, OpenArt and ComfyUI come with the editor in `plugins/dev/`; their pages are in `plugins/dev/docs/wiki/50-send-and-prices.md`.
 
 The page shows an estimate before the send. The real cost is on the job afterwards.
 

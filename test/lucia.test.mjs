@@ -10,7 +10,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { ROOT, ORIGIN, startBridge, standIn } from './helpers.mjs';
 import { TOOLS, PAID_WORDS, checkArgs, sayOf, toolByName } from '../lucia/tools.mjs';
-import { buildArgs, luciaEnv, addSecretPrefixes, luciaHome, isolationProblems, skillDirs, friendlyError, MCP_TOOLS, DENY_TOOLS, READ_TOOLS, HELPER_RUNS, helperArgs, helperFiles, helperProblems, helperInitProblems, createLucia, RESTRICT_MSG, EFFORTS, MODEL_EFFORTS, DEFAULT_EFFORT, isCompact, COMPACT_KEEP } from '../lucia/lucia.mjs';
+import { buildArgs, luciaEnv, addSecretPrefixes, luciaHome, isolationProblems, skillDirs, friendlyError, MCP_TOOLS, DENY_TOOLS, READ_TOOLS, HELPER_RUNS, BUILD_SHELL, helperArgs, helperFiles, helperProblems, helperInitProblems, createLucia, RESTRICT_MSG, EFFORTS, MODEL_EFFORTS, DEFAULT_EFFORT, isCompact, COMPACT_KEEP } from '../lucia/lucia.mjs';
 
 const FAKE = path.join(ROOT, 'test', 'fixtures', 'lucia-fake-claude.mjs'), PID = 'street-pov';
 const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
@@ -75,12 +75,12 @@ describe('the helpers\' own claude -p runs are isolated like hers (review 20.11.
   before(() => { dir = fs.mkdtempSync(path.join(os.tmpdir(), 'helper-iso-')); }); after(() => fs.rmSync(dir, { recursive: true, force: true }));
   test('every run: no user settings, no MCP server, hooks off, only its own tools', () => { const files = helperFiles(dir);
     assert.deepEqual(JSON.parse(fs.readFileSync(files.mcpFile, 'utf8')), { mcpServers: {} }); assert.deepEqual(JSON.parse(fs.readFileSync(files.settingsFile, 'utf8')), { disableAllHooks: true, disableClaudeAiConnectors: true });
-    const want = { note: 'Read', json: 'Read', cast: 'Read', prompt: 'Read', reviewKeys: 'Read,Write', reviewSheet: 'Read,Write,Bash', fixKeys: 'Read,Edit,Write,Bash', fixSheet: 'Read,Edit,Write,Bash' };
+    const want = { note: 'Read', json: 'Read', cast: 'Read', prompt: 'Read', reviewKeys: 'Read,Write', reviewSheet: 'Read,Write,' + BUILD_SHELL, fixKeys: 'Read,Edit,Write,' + BUILD_SHELL, fixSheet: 'Read,Edit,Write,' + BUILD_SHELL };   /* D155: the platform shell */
     assert.deepEqual(Object.keys(HELPER_RUNS).sort(), Object.keys(want).sort());
     for (const [run, tools] of Object.entries(want)) { const a = helperArgs(run, 'Do this.', { ...files, addDirs: run === 'prompt' ? ['C:/skill'] : [] });
       assert.deepEqual(helperProblems(a), [], run); assert.deepEqual(a.slice(0, 4), ['-p', 'Do this.', '--model', 'sonnet'], run);
       assert.equal(flag(a, '--setting-sources'), '', run); assert.ok(a.includes('--strict-mcp-config'), run); assert.equal(flag(a, '--mcp-config'), files.mcpFile); assert.equal(flag(a, '--settings'), files.settingsFile);
-      assert.equal(flag(a, '--tools'), tools, run); assert.ok(!a.some((x) => /^mcp__|WebFetch|WebSearch|Agent|Task|PowerShell/.test(x)), run);
+      assert.equal(flag(a, '--tools'), tools, run); assert.ok(!a.some((x) => /^mcp__|WebFetch|WebSearch|Agent|Task/.test(x) || new RegExp(BUILD_SHELL === 'PowerShell' ? 'Bash' : 'PowerShell').test(x)), run);
       assert.ok(!a.includes('--dangerously-skip-permissions') && !a.includes('--permission-mode'), run);
       for (const x of HELPER_RUNS[run].allow) assert.ok(a.includes(x), run + ' keeps ' + x);
       assert.equal(flag(a, '--output-format'), HELPER_RUNS[run].format === 'stream' ? 'stream-json' : 'json'); }

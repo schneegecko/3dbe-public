@@ -21,20 +21,8 @@ test('AK2 core alone: Tein and the export package only, Tein is the default, no 
   }
 });
 
-test('AK2 core alone: the pages, scripts and styles the editor loads and the helper\'s answers name none of the five (exceptions only from tools/public-allow.txt)', async (t) => {
-  const ROOT = path.resolve(import.meta.dirname, '..');
-  const allow = fs.readFileSync(path.join(ROOT, 'tools', 'public-allow.txt'), 'utf8').split(/\r?\n/).filter((l) => l.trim() && !l.startsWith('#')).map((l) => l.split(' | ').map((s) => s.trim()));
-  for (const a of allow) assert.equal(a.length, 3, 'file | text | reason: ' + a.join(' | '));
-  const hits = [];
-  for (const f of fs.readdirSync(ROOT).filter((f) => /\.(js|html|css)$/.test(f))) {
-    let s = fs.readFileSync(path.join(ROOT, f), 'utf8'); for (const [af, txt] of allow) if (af === f) s = s.split(txt).join('');
-    s.split(/\r?\n/).forEach((l, i) => { if (FIVE.test(l)) hits.push(f + ':' + (i + 1) + ' ' + l.trim().slice(0, 100)); });
-  }
-  const b = await startBridge({ S3DBE_NO_PLUGINS: '1' }); t.after(() => b.stop());
-  for (const p of ['/api/info', '/api/providers', '/api/cast-tags']) { const r = await b.api(p); assert.equal(r.status, 200, p); if (FIVE.test(JSON.stringify(r.json))) hits.push(p + ' ' + JSON.stringify(r.json).match(new RegExp('.{0,40}' + FIVE.source + '.{0,40}', 'i'))[0]); }
-  assert.deepEqual((await b.api('/api/info')).json.pluginUi, [], 'no plugin module to load');
-  assert.deepEqual(hits, []);
-});
+// ADR 0022 (D157): the test "the pages name none of the five" is gone: the public edition carries every provider again.
+// The core still runs alone (S3DBE_NO_PLUGINS=1): Tein and the export package, no route of the plugin.
 
 test('AK7 core alone: a draft approved for a pro provider opens and is refused as "needs 3DBE dev" before any network call', async (t) => {
   const b = await startBridge({ S3DBE_NO_PLUGINS: '1' }); t.after(() => b.stop());

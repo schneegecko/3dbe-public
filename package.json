@@ -1,6 +1,6 @@
 {
   "name": "3dbe",
-  "version": "0.17.1",
+  "version": "0.18.0",
   "description": "Blockout camera editor: direct a 30-second three.js take (pill method) and use it as the camera reference for Seedance 2.5. Local fork with Tein and an export package for any other video service; upstream by Sirio Berati.",
   "private": true,
   "type": "module",

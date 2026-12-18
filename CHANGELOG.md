@@ -6,6 +6,44 @@ from is v0.1.5, imported unchanged as the first commit. Everything below is a ch
 Versions follow Semantic Versioning from 0.2.0 on: a new feature raises the minor number, a fix only the patch number.
 The tags v0.1.5-fork.1 to v0.1.5-fork.9 before it stay as they are.
 
+## Unreleased
+
+## 0.18.0 - 2026-12-18
+
+Every video service in one edition, a model choice per service with HappyWan next to Seedance 2.5, and a new About page.
+
+### Added
+- Model choice per service (D158): a model field next to the provider on the draft page. Tein, Higgsfield and Magnific
+  offer HappyWan (Standard and Prime) next to Seedance 2.5, which stays the default. HappyWan takes the blockout as
+  video reference, runs 4 to 45 s, names references in words ("video 1", "image 1"), bills the output seconds plus
+  every second of reference video, and has no finalize: its 480p run is the result. Models without a real blockout run
+  are marked "untested". The model is part of what an approval and a price cover: a model changed afterwards is refused
+  before anything is uploaded or paid.
+- Prompt style H for HappyWan (D159): plain sentences, the blockout for camera and room only, a closing line of what
+  spoils the take.
+- About page (D156): "Hire me" with a prepared mail, the kinds of client work, a work sample, support through Ko-fi and
+  the partner links, and where to follow.
+
+### Changed
+- One edition (D157): the public repository and the Windows ZIP carry every service (Tein, Higgsfield, Topview,
+  Magnific, OpenArt by export package, ComfyUI locally) in `plugins/dev/`. There is one ZIP, `3dbe-windows.zip`.
+- All partner links live in `links.js`, each marked "Affiliate link" (D156).
+- The public copy is checked for private names and keys and by a secret scan (gitleaks) before it is written (D157).
+- README, handbook and wiki name every service and the walkthrough video; more platforms can be added on request (D159).
+
+## 0.17.2 - 2026-12-06
+
+"Fix notes" works on Windows again (D155).
+
+### Fixed
+- "Fix notes", "Fix sheet" and "Review sheet" ended on Windows with "I have no way to run commands": their rights named
+  the Bash tool, but an isolated Claude Code run on Windows has no Bash (it needs Git Bash, which the helper removes),
+  only PowerShell. The helper runs now take the platform's shell, like "Build with Claude" (D130), each still limited
+  to its own commands under `tools/`. A shell without a command pattern, or with one that allows every command, never
+  starts. Proven with a real isolated run: the allowed command ran; a second command after `;`, a pipe into a file,
+  `node -e`, a path that climbs out of `tools/` and a variable in front were refused.
+- The progress bar of these runs moves on Windows too (it only knew the Bash tool).
+
 ## 0.17.1 - 2026-11-26
 
 The public repository's landing page and four fixes from the ZIP test of 0.17.0 (D154).

@@ -68,4 +68,5 @@ dist/
 projects/_trash/
 
 # ---- ADR 0021: plugins are their own repos (3DBE dev: schneegecko/3dbe-dev, checked out into plugins/dev/)
-plugins/
+plugins/*
+!plugins/dev/

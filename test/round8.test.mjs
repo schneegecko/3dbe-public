@@ -282,7 +282,7 @@ test('budgets and marks (AK79, AK80): the start layer within 150 KiB, ui-skin.cs
   assert.ok(start <= 150 * 1024, 'start layer ' + start); assert.ok(size('ui-skin.css') <= 12 * 1024, 'ui-skin.css ' + size('ui-skin.css'));
   assert.match(read('theme-ui.js'), /CSS_V = '21'/); assert.match(read('theme-ui.js'), /SKIN_V = '3'/); assert.match(read('shell.js'), /CSS_V = '14'/);   // round 10
   for (const f of ['build.html', 'generations.html']) { assert.match(read(f), /theme\.css\?v=19/); assert.match(read(f), /theme-pages\.css\?v=19/); }
-  assert.match(read('package.json'), /"version": "0\.17\.1"/); assert.match(read('tein-ui.js'), /0\.17\.1/);   // round 11 (was round 10) moved on assert.match(read('CHANGELOG.md'), /## 0\.1\.5-fork\.6 - 2026-11-21/);
+  assert.match(read('package.json'), /"version": "0\.18\.0"/); assert.match(read('tein-ui.js'), /0\.18\.0/);   // round 11 (was round 10) moved on assert.match(read('CHANGELOG.md'), /## 0\.1\.5-fork\.6 - 2026-11-21/);
   const ed = read('editor.js'); for (const k of ['fork (D54)', 'fork (D55)', 'fork (D62)']) assert.ok(ed.includes(k), 'editor.js marks ' + k);
   assert.match(read('draft.js'), /fork \(D62\)/);
   const th = read('theme.css'); for (const k of ['--v-3d', '--v-plan', '--v-cam', '--t-dots']) assert.ok(th.includes(k + ':'), 'theme.css token ' + k);

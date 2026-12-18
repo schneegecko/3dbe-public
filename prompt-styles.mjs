@@ -28,7 +28,7 @@ function all() { if (cache) return cache; const out = [];
   return (cache = out.sort((a, b) => a.order - b.order || a.id.localeCompare(b.id))); }
 
 /** the styles for the page (without the instruction), of one family */
-export function listStyles(family = 'seedance') { return all().filter((s) => s.family === family).map(({ id, label, info, order, family: fam }) => ({ id, label, info, order, family: fam })); }
+export function listStyles(family = 'seedance') { return all().filter((s) => family === '*' || s.family === family).map(({ id, label, info, order, family: fam }) => ({ id, label, info, order, family: fam })); }
 
 /** the style with this id; unknown or missing -> the default */
 export function styleOf(id) { const list = all(); return list.find((s) => s.id === String(id || '').toLowerCase()) || list.find((s) => s.id === DEFAULT_STYLE) || null; }

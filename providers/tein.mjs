@@ -83,6 +83,43 @@ export async function livePrice() { if (priceCache && Date.now() - priceCache.at
 export const billedSeconds = (refSecs, outSecs, frames) => (frames ? outSecs : Math.max(Math.ceil(refSecs * 10) / 10 + outSecs, outSecs + Math.ceil((2 / 3) * outSecs)));
 
 const PLANS = ['Starter', 'Plus', 'Scale'];
+
+// ---- D158 (Masterprompt 1 AK11 to AK17, Masterprompt 4 AK15): the models this adapter sends to. Seedance 2.5 is the default and keeps the
+// REST-then-MCP path above. HappyWan goes through its own MCP endpoint (https://mcp.tein.ai/<model>, tools generate_video, upload_asset,
+// get_generation_status, read with tools/list on 18.12.2026): mode multi_reference, the blockout in videos, references named in words
+// ("video 1", "image 1"). It has no draft and no finalize: the run is made at 480p and that is the result.
+// Prices: GET /v1/pricing/models (the API channel) names more per second than the MCP channel's list ($0.0454 against $0.03 at 480p on
+// 18.12.2026). Which one a run through the MCP endpoint is billed at is not documented, so the editor shows the higher one; the real cost is on the job.
+const HW = { 'happywan-standard': { label: 'HappyWan Standard', board: { Starter: 0.0454, Plus: 0.044, Scale: 0.0414 } }, 'happywan-prime': { label: 'HappyWan Prime', board: { Starter: 0.066, Plus: 0.064, Scale: 0.0602 } } };
+const HW_DATE = '2026-12-18';   // the saved 480p rates of HW per plan, read from GET /v1/pricing/models on that day (board of 2026-10-01)
+const words = { video: (n = 1) => 'video ' + n, image: (n) => 'image ' + n, audio: (n) => 'audio ' + n };
+const HW_LIMITS = { secs: [4, 45], images: 50, videos: 10, videoSecs: 45.01 /* "45 s or less in all", the blockout counts */, audios: 10, audioSecs: 45, promptChars: 20000 };
+export const MODELS = [
+  { id: MODEL, label: 'Seedance 2.5', family: 'seedance', takesVideoRef: true, maxSecs: 30, resolutions: ['480p', '1080p', '4k'], tested: '2026-11-24, d20261124-195808', source: 'Tein API, model seedance-2-5' },
+  ...Object.entries(HW).map(([id, h]) => ({ id, label: h.label, family: 'happywan', takesVideoRef: true, maxSecs: 45, resolutions: ['480p'], draftRes: '480p', finalize: false, tested: null, tags: words, limits: HW_LIMITS,
+    source: 'Tein MCP https://mcp.tein.ai/' + id + ' (tools/list, 18.12.2026); price from GET /v1/pricing/models?model=' + id })),
+];
+const isHW = (m) => Object.prototype.hasOwnProperty.call(HW, String(m || ''));
+const mcpOf = (m) => (isHW(m) ? MCP.replace(/seedance-2-5$/, m) : MCP);   // a test base (TEIN_MCP_BASE) serves every model at its one address
+const hwCache = new Map();
+async function hwRate(m, plan) { const c = hwCache.get(m); let v = c && Date.now() - c.at < 3600e3 ? c.v : null;
+  if (!v) { v = { live: false, board: HW[m].board };
+    if (PRICING) { try { const r = await fetch(TEIN + '/v1/pricing/models?model=' + m, { signal: AbortSignal.timeout(8000) }), j = r.ok ? await r.json() : null, x = j && j.board && (j.board.models || []).find((y) => y.model === m), vr = x && x.variants.find((y) => y.resolution === '480p'), pr = vr && vr.price;
+      if (pr && ['starter', 'plus', 'scale'].every((k) => typeof pr[k] === 'number')) v = { live: true, board: { Starter: pr.starter, Plus: pr.plus, Scale: pr.scale } }; } catch (e) {} }
+    hwCache.set(m, { at: Date.now(), v }); }
+  return { live: v.live, rate: v.board[PLANS.includes(plan) ? plan : 'Starter'] }; }
+// the generate_video arguments of a HappyWan run; urls of the uploads (or placeholders for a dry run)
+const hwArgs = (job, vids, imgs, auds) => ({ mode: 'multi_reference', prompt: job.prompt, duration: job.secs, resolution: '480p', aspect_ratio: '16:9', ...(vids.length ? { videos: vids } : {}), ...(imgs.length ? { images: imgs } : {}), ...(auds.length ? { audios: auds } : {}) });
+async function hwSubmit(job, k, on) {
+  const ep = mcpOf(job.model), ses = await mcpOpen(k.key, ep), vids = [], imgs = [], auds = [];
+  for (const [i, v] of videosOf(job).entries()) { on.status('upload', i ? 'Uploading ' + v.tag + ' to Tein' : 'Uploading the blockout to Tein'); vids.push(await mcpUpload(k, ses, fs.readFileSync(v.file), v.type, v.name, ep)); }
+  for (const r of job.images) { on.status('upload', r.sheet ? 'Uploading the frames sheet to Tein' : 'Uploading ' + r.tag + ' to Tein'); imgs.push(await mcpUpload(k, ses, fs.readFileSync(r.file), r.type, r.name, ep)); }
+  for (const r of job.audios) { on.status('upload', 'Uploading ' + r.tag + ' to Tein'); auds.push(await mcpUpload(k, ses, fs.readFileSync(r.file), r.type, r.name, ep)); }
+  on.status('generate', 'Starting the ' + HW[job.model].label + ' run');
+  const sig = await on.paid(); let g; try { g = await mcpCall('generate_video', hwArgs(job, vids, imgs, auds), k.key, ses, ep, paidSignal(sig, NET_MS)); } catch (e) { if (e && (e.status === 401 || REFUSALS.includes(e.code))) throw new Refused(e.message, { code: e.code || 401 }); throw e; }
+  const rid = dig(g, /request_id|^id$|job_id/i) || mdf(g, 'rid'); if (!rid) throw new Error('Tein did not return a job id.');
+  return accepted(rid, 'mcp@' + job.model, { created_at: new Date().toISOString() });   // the model rides in "via": poll asks its own endpoint, finalize refuses
+}
 const FINAL = ['invalid_api_key', 'missing_api_key', 'insufficient_credits', 'key_limit_reached', 'read_only_key', 'account_suspended', 'workspace_paused', 'role_cannot_run', 'invalid_params', 'content_blocked', 'face_detected', 'copyright_blocked'];
 // fork (D120, ADR 0018 R3): the answers of Tein that are a definitive refusal of a generate request (nothing was accepted). Everything else is ambiguous.
 const REFUSALS = [...FINAL, 'direct_api_not_enabled', 'creative_mode_restricted', 'rate_limited', 'concurrency_limit_exceeded', 'capacity', 'task_type_mismatch', 'invalid_input', 'draft_expired'];
@@ -119,7 +156,7 @@ async function mcpSubmit(job, k, on) {
 }
 
 export const adapter = {
-  id: 'tein', label: 'Tein', unit: 'USD', mode: 'api', plans: PLANS, credit: 'Built on the Tein API',
+  id: 'tein', label: 'Tein', unit: 'USD', mode: 'api', plans: PLANS, credit: 'Built on the Tein API', models: MODELS /* D158 */,
   draft: { resolution: '480p' }, finalizeTo: ['1080p', '4k'],
   limits: { secs: [4, 30], images: 30, videos: 10, videoSecs: 30 /* fork (D136): Tein's schema, read 23 Nov 2026: up to 10 videos, combined duration under 30 s, the blockout counts */, audios: 10, audioSecs: 30, promptChars: null },
   tags: { native: true, video: (n = 1) => '@Video' + n, image: (n) => '@image' + n, audio: (n) => '@audio' + n },   // native: the editor's own spelling, the prompt goes out as written
@@ -129,7 +166,11 @@ export const adapter = {
   async auth() { const s = await keyStatus(); return { ...s, kind: 'key', how: 'Paste a Tein API key (Dashboard, API keys). Ask for an inference key.' }; },
   async check() { const k = await getKey(); if (!k) return { ok: false, reason: 'no key saved' }; const r = await tein('/v1/jobs?limit=1', k.key); return r.ok ? { ok: true, test: k.key.startsWith('sk_test_') } : { ok: false, reason: teinErr(r) }; },
 
-  async price({ secs, refSecs, frames, plan = 'Starter', kind = 'draft', resolution = '1080p' }) {
+  async price({ secs, refSecs, frames, plan = 'Starter', kind = 'draft', resolution = '1080p', model = MODEL }) {
+    if (isHW(model)) { if (kind === 'finalize') return { amount: null, unit: 'USD', estimate: true, live: false, source: HW[model].label + ' has no finalize: the run is the result.' };
+      const pl = PLANS.includes(plan) ? plan : 'Starter', r = await hwRate(model, pl), billed = Math.ceil(((frames ? 0 : +refSecs || 0) + secs) * 10 - 1e-9) / 10;   // output seconds plus every second of reference video, rounded up (Codex review), at the output rate
+      return { amount: +(r.rate * billed).toFixed(2), unit: 'USD', estimate: true, live: r.live, plan: pl, billedSeconds: billed,
+        source: (r.live ? 'Tein public price list (API), read live: ' : 'Last known Tein price (API list, ' + HW_DATE + '): ') + HW[model].label + ' 480p $' + r.rate + ' per second (plan ' + pl + '), output plus reference video seconds. Tein\'s MCP list names less; the real cost is on the job.' }; }
     const p = await livePrice(), b = p.board, pl = PLANS.includes(plan) ? plan : 'Starter', billed = billedSeconds(refSecs, secs, frames);
     const rate = kind === 'finalize' ? (resolution === '4k' ? b.finalize4k : b.finalize1080)[pl] : (frames ? b.draft480img || b.draft480 : b.draft480)[pl];
     return { amount: +(rate * billed).toFixed(2), unit: 'USD', estimate: true, live: !!p.live, plan: pl, billedSeconds: billed,
@@ -138,6 +179,8 @@ export const adapter = {
 
   // the request as it would be sent, with placeholders for the uploads (dry run, export)
   buildRequest(job) {
+    if (isHW(job.model)) { const ph = (f) => `<url of the upload of ${f}>`;
+      return { uploads: [...videosOf(job), ...job.images, ...job.audios].map((x) => ({ file: x.label, type: x.type, mcp: 'upload_asset (presigned PUT)' })), mcp: { url: mcpOf(job.model), tool: 'generate_video', arguments: hwArgs(job, videosOf(job).map((v) => ph(v.ph)), job.images.map((r) => ph(r.ph)), job.audios.map((r) => ph(r.ph))) } }; }
     const ph = (f) => `<url of the upload of ${f}>`, b = genBodies(job.prompt, job.secs, job.idem, job.id, job.video ? ph(job.video.ph) : null, job.images.map((r) => ph(r.ph)), job.audios.map((r) => ph(r.ph)), job.fit, videosOf(job).slice(1).map((v) => ({ url: ph(v.ph), role: v.role, tag: v.tag })));
     return { uploads: [...videosOf(job), ...job.images, ...job.audios].map((x) => ({ file: x.label, type: x.type, rest: { method: 'POST', url: TEIN + '/v1/uploads', headers: { authorization: 'Bearer sk_…REDACTED', 'content-type': x.type } }, mcp: 'upload_asset (presigned PUT)' })),
       rest: { method: 'POST', url: TEIN + '/v1/generate', headers: { authorization: 'Bearer sk_…REDACTED', 'content-type': 'application/json' }, body: b.rest }, mcp: { url: MCP, tool: 'generate_video', arguments: b.mcp } };
@@ -151,6 +194,8 @@ export const adapter = {
   async submit(job, on) {
     const k = await getKey(); if (!k) throw new Error('No API key is saved.');
     if (typeof on.paid !== 'function') throw new Error('This send has no guard for its paid request. Nothing was sent.');
+    if (isHW(job.model)) return hwSubmit(job, k, on);   // D158: its own endpoint, one path
+    if (job.model && job.model !== MODEL) throw new Error('Tein: the model ' + String(job.model).slice(0, 40) + ' is not offered here. Nothing was sent.');
     if (!gated.has(k.key)) { let reached = false; const on2 = { ...on, paid: async () => { reached = true; return on.paid(); } };   // round 4 (F4): the guard's signal is handed on
       try { return await restSubmit(job, k, on2); } catch (e) { if (reached || e instanceof Refused || FINAL.includes(e.code)) throw e; on.log('REST path stopped before its generate request (' + String(e.message || e) + '). Trying the MCP path.'); } }
     return mcpSubmit(job, k, on);
@@ -158,8 +203,9 @@ export const adapter = {
 
   async poll(rec) {
     const k = await getKey(); if (!k) throw new Error('No API key is saved.');
-    if (rec.via === 'mcp') {
-      const j = await mcpCall('get_generation_status', { request_id: rec.id }, k.key, await sessionOf(k)), st = dig(j, /^status$/i) || mdf(j, 'status') || '';
+    if (rec.via === 'mcp' || /^mcp@/.test(String(rec.via))) {
+      const hm = String(rec.via).slice(4), ep = isHW(hm) ? mcpOf(hm) : MCP, ses = ep === MCP ? await sessionOf(k) : await mcpOpen(k.key, ep);   // D158: a HappyWan job is asked at its own endpoint
+      const j = await mcpCall('get_generation_status', { request_id: rec.id }, k.key, ses, ep), st = dig(j, /^status$/i) || mdf(j, 'status') || '';
       if (/succeed|complete/i.test(st)) return { state: 'succeeded', text: st, url: dig(j.data || j.output || j, /url$/i) || mdf(j, 'video'), info: { status: st, cost: j.usage ? j.usage.cost : mdf(j, 'cost') != null ? +mdf(j, 'cost') : undefined } };
       if (/fail|expire|cancel/i.test(st)) { const e = j.error || {}; return { state: 'failed', text: st, error: plain(e.code, e.message || st) }; }
       return { state: 'running', text: st };
@@ -175,6 +221,7 @@ export const adapter = {
 
   // Finalize: the same take at 1080p or 4K. Uses the draft's job id; only model, finalize, resolution (and the idempotency key) are sent.
   async finalize(rec, res, draftId, on) {   // fork (D120): on.paid is the guard, the end is typed like a send's
+    if (/^mcp@/.test(String(rec && rec.via))) throw new Error('A ' + ((HW[String(rec.via).slice(4)] || {}).label || 'HappyWan') + ' run has no finalize at Tein: the run is the result. Nothing was sent or charged.');   // D158
     const k = await getKey(); if (!k) throw new Error('No API key is saved.'); if (!on || typeof on.paid !== 'function') throw new Error('This finalize has no guard for its paid request. Nothing was sent.');
     const idem = 'street-pov-' + draftId + '-' + res + '-' + rec.id;   // the finalize body names the draft's job: another job = another request = another key
     if (rec.via === 'mcp') { const ses = await sessionOf(k); return accepted(await paidMcp(k, ses, { model: MODEL, finalize: rec.id, resolution: res, idempotency_key: idem }, on), 'mcp'); }

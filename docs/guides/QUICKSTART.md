@@ -4,7 +4,7 @@ accent: From the ZIP to your first camera move
 kicker: 3DBE · 3D BLOCKOUT EDITOR · WINDOWS
 lead: This guide takes you from the unpacked folder to your first exported blockout video in about ten minutes. You need no developer knowledge. Everything 3DBE needs to run is in the package.
 foot: 3DBE Quick Start
-meta: Date = 26 November 2026 | Version = 0.17.1 | For = New users
+meta: Date = 18 December 2026 | Version = 0.18.0 | For = New users
 cover: media/themes/editor-nebula.png
 ---
 

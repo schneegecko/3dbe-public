@@ -251,5 +251,5 @@ test('budgets (AK68): the start layer within 150 KiB (D27, raised in round 8), t
   // Nebula glow and dot grid on the start screen. Colour only there; the dots stay visible (alpha >= .3).
   const pages = read('theme-pages.css'); assert.match(pages, /html\[data-theme\] #st \{ background-color:/); assert.doesNotMatch(pages, /#st \{ background:/, 'no background shorthand on #st');
   assert.match(th, /radial-gradient\(circle, rgba\(170, 190, 255, \.3\) 0 1\.1px/, 'Nebula dot grid alpha .3 (start screen; the work surfaces take .18 since round 8, D53)');
-  assert.match(read('theme-ui.js'), /CSS_V = '21'/); assert.match(read('shell.js'), /CSS_V = '14'/); assert.match(read('package.json'), /"version": "0\.17\.1"/);   // round 11
+  assert.match(read('theme-ui.js'), /CSS_V = '21'/); assert.match(read('shell.js'), /CSS_V = '14'/); assert.match(read('package.json'), /"version": "0\.18\.0"/);   // round 11
 });

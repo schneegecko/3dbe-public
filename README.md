@@ -1,7 +1,8 @@
 <h1 align="center">3DBE · 3D Blockout Editor</h1>
 
 <p align="center"><b>Direct the camera in a rough 3D scene. Let Seedance 2.5 make the shot.</b><br>
-A free, local editor for AI filmmakers: you plan the camera, the cuts and the timing; the video model makes the pictures.</p>
+A free, local editor for AI filmmakers: you plan the camera, the cuts and the timing; the video model makes the pictures.<br>
+Send through <b>Tein, Higgsfield, Topview or Magnific</b>, hand the package to <b>OpenArt</b> or any other service, or render on your own GPU with <b>ComfyUI</b>.</p>
 
 <p align="center">
   <a href="https://github.com/schneegecko/3dbe-public/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/schneegecko/3dbe-public?label=release"></a>
@@ -24,7 +25,7 @@ A free, local editor for AI filmmakers: you plan the camera, the cuts and the ti
 
 | ① Block it out | ② Render the reference | ③ Make the shot |
 |---|---|---|
-| Build the scene from simple shapes and stand-in figures. Set camera keys on a timeline, add cuts and slow motion. | 3DBE renders a grey blockout video of exactly your camera move, for a take of 10 to 30 seconds. | Send it with a prompt to Seedance 2.5 through Tein (price shown first), or export a neutral package for any other service. |
+| Build the scene from simple shapes and stand-in figures. Set camera keys on a timeline, add cuts and slow motion. | 3DBE renders a grey blockout video of exactly your camera move, for a take of 10 to 30 seconds. | Send it with a prompt to Seedance 2.5 or HappyWan through the service of your choice (price shown first), or export a neutral package for any other service. |
 
 <p align="center"><img src="docs/media/chase-before-after.gif" alt="Left: the blockout sketch the editor sends. Right: the Seedance video made from it, a night chase with several cameras." width="900"><br>
 <sub>Left: the blockout 3DBE sends. Right: the Seedance video made from it. <a href="docs/media/chase-blockout-vs-seedance.mp4">Full quality (MP4)</a></sub></p>
@@ -58,11 +59,27 @@ More examples: [Street POV](docs/media/city-blockout-vs-seedance.mp4) (first per
 
 All tutorials: [docs/tutorials](docs/tutorials/). The same help is built into the app under **Docs**.
 
+## Video services
+
+Pick the service in the draft, and the model next to it. The price is shown before every send; paid sending is off at every start.
+
+| Service | Models | How you connect | Sign up |
+|---|---|---|---|
+| **Tein** (default) | Seedance 2.5, HappyWan Standard, HappyWan Prime | API key | [tein.ai](https://tein.ai/r/ukmp9bwe) · affiliate link |
+| **Higgsfield** | Seedance 2.5, Happy Wan, Happy Wan Prime | sign in, plan credits | [higgsfield.ai](https://higgsfield.ai/?fpr=christian-d53bf8) · affiliate link |
+| **Topview** | Seedance 2.5 | user ID and API key | [topview.ai](https://www.topview.ai/refer/d69318d69097) · affiliate link |
+| **Magnific** | Seedance 2.5, HappyWan, HappyWan Prime | sign in, account credits | [magnific.com](https://referral.magnific.com/mzZHm8G) · affiliate link |
+| **OpenArt** | Seedance 2.5 | sign in; you upload the export package yourself | [openart.ai](https://openart.ai) |
+| **ComfyUI** | MiniMax H3, on your own GPU | local address | free; the setup builds on [SECourses](https://www.youtube.com/@SECourses) and [Aitrepreneur](https://www.youtube.com/@Aitrepreneur) |
+| **Export package** | any | files on disk | |
+
+Models marked *untested* in the editor have not had a real blockout run yet. Missing a platform? [Open an issue](https://github.com/schneegecko/3dbe-public/issues): more platforms can be added on request (Short Pulse, for example).
+
 ## Quick start
 
 1. **Download** [3dbe-windows.zip](https://github.com/schneegecko/3dbe-public/releases/latest/download/3dbe-windows.zip) and unpack it into a fixed folder, for example `C:\3DBE` (not inside OneDrive or Dropbox, not started from inside the ZIP).
 2. **Double-click `Start 3DBE.cmd`.** A black window opens and stays open: it is the server. If Windows says *"Windows protected your PC"*, click **More info**, then **Run anyway** ([why?](docs/wiki/80-troubleshooting.md#download-and-start)).
-3. **The editor opens in your browser.** Open the scene *Street POV* and press Play. To send to Seedance, paste your Tein key under **Settings**; to try everything for free, build and export without a key.
+3. **The editor opens in your browser.** Open the scene *Street POV* and press Play. To send, connect a video service under **Settings, Video platforms** (a Tein key, or a sign-in at Higgsfield or Magnific); to try everything for free, build and export without one.
 
 To stop 3DBE, close the black window. Your scenes stay in the folder; your keys stay in your Windows user profile, never in the folder.
 
@@ -88,13 +105,14 @@ Both servers listen on `127.0.0.1` only. `TEIN_SEND=0 npm start` refuses every p
 | Browser | Edge or Chrome (Edge is on every Windows) |
 | Disk | about 500 MB for the app, plus your scenes and videos |
 | Internet | only to send to a video service |
-| Video model | a [Tein](https://tein.ai/r/ukmp9bwe) account for Seedance 2.5; you pay Tein per video, and 3DBE shows the price before each send |
+| Video model | an account at one of the [video services](#video-services); you pay the service per video, and 3DBE shows the price before each send |
 | Optional | [Claude Code](https://claude.com/claude-code), signed in, for Build with Claude and Lucia |
 
 ## Help
 
 | | |
 |---|---|
+| [Walkthrough video](https://youtu.be/FXjqFfzw9Yo) | from one sentence to a bullet-time film, 9 minutes on YouTube |
 | [Getting started](docs/wiki/10-getting-started.md) | start, stop, the first ten minutes, where your work lives |
 | [Tutorials](docs/tutorials/) | one page per feature, step by step |
 | [Troubleshooting](docs/wiki/80-troubleshooting.md) | the message you see, the cause, what helps |
@@ -110,13 +128,13 @@ Scenes, drafts, generated videos and notes are written to folders of your copy (
 
 3DBE is a fork of the **Seedance 3D Blockout Editor** by **[Sirio Berati](https://github.com/sirioberati)** (Apache-2.0). His original keeps its name and credit; the camera method behind it is his. 3DBE adds the scene manager, cast and assets, the take window, the export package, Build with Claude, Lucia and the Windows package.
 
-Seedance is a trademark of ByteDance. Tein and its logo are trademarks of their owner. Third-party software and its licences are listed in [`NOTICE`](NOTICE).
+Seedance is a trademark of ByteDance. Tein, Higgsfield, Topview, Magnific, OpenArt and ComfyUI and their logos are trademarks of their owners. Third-party software and its licences are listed in [`NOTICE`](NOTICE).
 
 ## Support
 
 3DBE is free. The video services it sends to are not.
 
-- The Tein link on this page and in the app is an **affiliate link**: signing up through it supports this project at no extra cost to you.
+- The sign-up links of Tein, Higgsfield, Topview and Magnific on this page and in the app are **affiliate links**: signing up through one supports this project at no extra cost to you.
 - Want to give something back directly? [ko-fi.com/schneegecko](https://ko-fi.com/schneegecko)
 - Questions, or want to show your work? [Join the community](https://www.skool.com/publicai).
 

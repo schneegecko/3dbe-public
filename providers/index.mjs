@@ -12,6 +12,9 @@
 //   submit(job, on)       -> { id, via }          upload the files and start the draft (costs money)
 //   poll(rec)             -> { state, url, info, error }
 //   finalize(rec, res)    -> { id, via }          the same take at a higher resolution (costs money)
+//   models              -> [{ id, label, family, takesVideoRef, maxSecs, resolutions, tested, limits?, tags?, source }] (D158, Masterprompt 1
+//                          AK11 to AK17): the models a provider sends to; the first is its default. An adapter without a list has one model,
+//                          Seedance 2.5 (MiniMax H3 for a local one). job.model names the chosen one; the adapter reads it in price, buildRequest, submit.
 // Export-only providers have no submit: the editor writes the export package and the user sends it by hand.
 import { adapter as tein } from './tein.mjs';
 import { exportOnly, exportPackage } from './export.mjs';   // ADR 0021: the provider-neutral export package
@@ -31,6 +34,20 @@ export function usePlugins(R) {
   PROVIDERS.sort((x, y) => ORDER.get(x.id) - ORDER.get(y.id)); DEFAULT_PROVIDER = PROVIDERS[0].id;
   addTags((R && R.castTags) || {});
 }
+// ---- models (D158): the default model keeps the label the manifest always carried ("Seedance 2.5"), so approvals made before
+// the model choice keep their hash. An approval names a model by id or by that label.
+const fallback = (p) => [{ id: p.mode === 'local' ? 'minimax-h3' : 'seedance-2-5', label: p.mode === 'local' ? 'MiniMax H3' : 'Seedance 2.5', family: p.mode === 'local' ? 'minimax' : 'seedance', takesVideoRef: true, maxSecs: p.limits.secs[1], resolutions: [p.draft.resolution, ...(p.finalizeTo || [])], tested: null, source: 'the adapter has no model list' }];
+const FALLBACK = new WeakMap();   // one list per adapter: modelName compares by identity (Codex review, 18.12.2026)
+export const modelsOf = (p) => { if (Array.isArray(p.models) && p.models.length) return p.models; if (!FALLBACK.has(p)) FALLBACK.set(p, fallback(p)); return FALLBACK.get(p); };
+/** the model an approval or a page names (id or label), the default for none; null for a model the provider does not offer */
+export function modelOf(p, want) { const L = modelsOf(p); if (want == null || want === '') return L[0]; return L.find((m) => m.id === want || m.label === want) || null; }
+/** what the manifest calls the model: the default keeps its old label, every other model its id */
+export const modelName = (p, m) => (m === modelsOf(p)[0] ? m.label : m.id);
+/** the provider as one model sees it: its tag spelling and its limits */
+export const viewOf = (p, m) => (m && (m.tags || m.limits) ? { ...p, tags: m.tags || p.tags, limits: { ...p.limits, ...(m.limits || {}) } } : p);
+/** the list the page shows: no secrets, no functions */
+export const listModels = (p) => modelsOf(p).map((m, i) => ({ id: m.id, label: m.label, family: m.family, takesVideoRef: !!m.takesVideoRef, maxSecs: m.maxSecs, resolutions: m.resolutions, tested: m.tested || null, source: m.source || null, finalize: m.finalize !== false, default: i === 0 }));
+
 export const providerOf = (id) => PROVIDERS.find((p) => p.id === id) || null;
 /** The provider of a draft made before the fork (no provider recorded) is Tein: that is what sent it. */
 export const providerOfJob = (rec) => providerOf((rec && rec.provider) || 'tein');
@@ -45,12 +62,12 @@ export function translateTags(prompt, p) {
 }
 
 /** Limits of one provider for one job, checked before anything is rendered, uploaded or sent. Returns a list of problems. */
-export function checkLimits(p, job) {
-  const out = [], L = p.limits, n = (a) => (a || []).length;
-  if (!(job.secs >= L.secs[0] && job.secs <= L.secs[1])) out.push(`the take must be ${L.secs[0]} to ${L.secs[1]} s for ${p.mode === 'local' ? 'MiniMax H3' : 'Seedance 2.5'} on ${p.label}; this one is ${job.secs} s`);
+export function checkLimits(p0, job) {
+  const m = modelOf(p0, job.model) || modelsOf(p0)[0], p = viewOf(p0, m), out = [], L = p.limits, n = (a) => (a || []).length;   // D158: the limits of the chosen model
+  if (!(job.secs >= L.secs[0] && job.secs <= L.secs[1])) out.push(`the take must be ${L.secs[0]} to ${L.secs[1]} s for ${m.label} on ${p.label}; this one is ${job.secs} s`);
   // fork (D136): refSecs is the blockout plus the reference videos; the 30 s are the blockout's own limit
   const rv = job.refVideos || [], vs = rv.reduce((a, v) => a + (+v.seconds || 0), 0), block = job.blockSecs != null ? +job.blockSecs : +job.refSecs - vs, s = rv.length > 1 ? 's' : '';
-  if (block > 30.05) out.push(`the reference video can be at most 30 s; this one is ${block.toFixed(1)} s`);
+  if (block > (L.blockSecs || 30) + 0.05) out.push(`the reference video can be at most ${L.blockSecs || 30} s; this one is ${block.toFixed(1)} s`);
   if (rv.length) {
     if (job.frames || !job.video) out.push(`a reference video needs the blockout video as @Video1, and this draft sends the frames sheet; remove the reference video${s} or switch the reference back to the video`);
     else if (L.videos <= 1) out.push(`${p.label} takes only the blockout as video; remove the reference video${s} or choose another provider`);
@@ -68,4 +85,4 @@ export function checkLimits(p, job) {
 
 export const money = (q) => (q == null || q.amount == null ? null : q.unit === 'USD' ? '$' + (+q.amount).toFixed(2) : (Math.round(q.amount * 100) / 100) + ' credits');
 /** What the editor shows for one provider (no secrets). */
-export const describe = (p) => ({ id: p.id, label: p.label, unit: p.unit, mode: p.mode, plans: p.plans, credit: p.credit, hint: p.hint, draft: p.draft, finalize: p.finalizeTo, limits: p.limits, ui: p.ui /* ADR 0021: a plugin's local provider names itself here */ });
+export const describe = (p) => ({ id: p.id, label: p.label, unit: p.unit, mode: p.mode, plans: p.plans, credit: p.credit, hint: p.hint, draft: p.draft, finalize: p.finalizeTo, limits: p.limits, models: listModels(p) /* D158 */, ui: p.ui /* ADR 0021: a plugin's local provider names itself here */ });

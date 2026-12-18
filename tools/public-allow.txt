@@ -1,5 +1,0 @@
-# Names of the five pro providers that may stay in the public core (ADR 0021, spec-editions AK2 and AK5).
-# One exception per line: <file> | <exact text> | <reason>. make-public.mjs and test/editions.test.mjs read this file;
-# a hit outside these lines stops the public copy.
-sirio-card.js | Dear Higgsfield, I reverse engineered you in 12 hours | the title of Sirio Berati's video, quoted on his card (credit to upstream)
-tools/public-allow.txt | Dear Higgsfield, I reverse engineered you in 12 hours | this file quotes the same title in the line above

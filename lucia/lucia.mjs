@@ -83,16 +83,21 @@ export function isolationProblems(init) { const p = [];
 // at all, hooks and claude.ai connectors off, and only the tools the run uses. Lucia can start some of them (run_helper)
 // with her notes in their prompt, so they must not reach the user's MCP servers (paid tools among them) or hooks.
 export const HELPER_SETTINGS = { disableAllHooks: true, disableClaudeAiConnectors: true };
-const HELPER_BASE = ['Read', 'Edit', 'Write', 'Bash'];   // the most any helper run gets; Bash only with the patterns below
+// On Windows an isolated run has no Bash tool (it needs Git Bash, which the helper removes), so the shell tool there is
+// PowerShell. Fork (D155): the helper runs below use it too; before, Fix notes / Fix sheet / Review sheet had no shell on Windows.
+export const BUILD_SHELL = process.platform === 'win32' ? 'PowerShell' : 'Bash';
+const SHELLS = ['Bash', 'PowerShell'];
+const HELPER_BASE = ['Read', 'Edit', 'Write', ...SHELLS];   // the most any helper run gets; a shell only with a command pattern (helperProblems)
+const sh = (cmd) => `${BUILD_SHELL}(${cmd}:*)`;
 export const HELPER_RUNS = {
   note: { allow: ['Read'], format: 'json' },                // one "What happens" line for some seconds
   json: { allow: ['Read'], format: 'json' },                // Write what happens (all shots), Check the prompt
   cast: { allow: ['Read'], format: 'json' },                // who is in the film, one line each
   prompt: { allow: ['Read'], format: 'stream' },            // the Seedance prompt writer
   reviewKeys: { allow: ['Read', 'Write'], format: 'stream' },
-  reviewSheet: { allow: ['Read', 'Write', 'Bash(node tools/previs/check-sheet.mjs:*)', 'Bash(node tools/previs/stills.mjs:*)'], format: 'stream' },
-  fixKeys: { allow: ['Read', 'Edit', 'Write', 'Bash(node tools/camfix.mjs:*)', 'Bash(node tools/previs/stills.mjs:*)'], format: 'stream' },
-  fixSheet: { allow: ['Read', 'Edit', 'Write', 'Bash(node tools/previs/build.mjs:*)', 'Bash(node tools/previs/check-sheet.mjs:*)', 'Bash(node tools/previs/stills.mjs:*)'], format: 'stream' },
+  reviewSheet: { allow: ['Read', 'Write', sh('node tools/previs/check-sheet.mjs'), sh('node tools/previs/stills.mjs')], format: 'stream' },
+  fixKeys: { allow: ['Read', 'Edit', 'Write', sh('node tools/camfix.mjs'), sh('node tools/previs/stills.mjs')], format: 'stream' },
+  fixSheet: { allow: ['Read', 'Edit', 'Write', sh('node tools/previs/build.mjs'), sh('node tools/previs/check-sheet.mjs'), sh('node tools/previs/stills.mjs')], format: 'stream' },
 };
 const baseOf = (t) => String(t).replace(/\(.*$/s, '');
 /** The command line of one helper run. o: { settingsFile, mcpFile, addDirs } (from helperFiles). */
@@ -114,6 +119,8 @@ export function helperProblems(args, read = (f) => fs.readFileSync(f, 'utf8')) {
   const s = val('--settings') && json(val('--settings')); if (!s || s.disableAllHooks !== true || s.disableClaudeAiConnectors !== true) p.push('hooks or claude.ai connectors are not switched off');
   const tools = val('--tools'); if (!tools) p.push('no --tools list'); else for (const t of tools.split(',')) if (!HELPER_BASE.includes(t)) p.push('tool ' + t);
   const i = at('--allowedTools'); if (i >= 0) for (let k = i + 1; k < args.length && !String(args[k]).startsWith('--'); k++) if (!String(tools || '').split(',').includes(baseOf(args[k])) || /^mcp__/.test(args[k])) p.push('allowed ' + args[k]);
+  /* fork (D155): a shell only with a command pattern; a bare shell, (*), (:*) or an empty pattern would allow any command */
+  if (i >= 0) for (let k = i + 1; k < args.length && !String(args[k]).startsWith('--'); k++) { const m = /^(Bash|PowerShell)(?:\((.*)\))?$/s.exec(String(args[k])); if (m && !String(m[2] ?? '').replace(/:?\*$/, '').trim()) p.push('allowed ' + args[k] + ' without a command pattern'); }
   if (args.includes('--dangerously-skip-permissions') || /bypass/i.test(String(val('--permission-mode') || ''))) p.push('permissions are skipped');
   return p; }
 /** What the init event of a streamed helper run says against the isolation: foreign plugins, any MCP server, a tool it was not given. */
@@ -128,7 +135,7 @@ export function helperInitProblems(init, args) { const p = [], tools = String(ar
 // Proven with a real run on 22.11.2026 (Claude Code 2.1.329, Windows): writes outside the folder, another project's id, any
 // other command, a variable in front, ";", "|" and ">" were all refused. On Windows an isolated run has no Bash tool (it
 // needs Git Bash), so the shell tool there is PowerShell.
-export const BUILD_SHELL = process.platform === 'win32' ? 'PowerShell' : 'Bash';
+/* BUILD_SHELL: defined above the helper runs (D155) */
 export const BUILD_MODELS = ['', 'fable', 'opus', 'sonnet', 'haiku'];   /* fork (D147): biggest model first */   // '' = the account's default model; fork (D146): 'fable' is the Claude Code alias, today claude-fable-5-2
 export const sceneBuildAllow = (id, shell = BUILD_SHELL) => ['Read', `Edit(projects/${id}/**)`, `${shell}(node tools/build-run.mjs ${id} *)`];
 /** The command line of a build run. o: { settingsFile, mcpFile, model, shell }. */

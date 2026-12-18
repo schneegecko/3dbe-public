@@ -1,60 +1,65 @@
-// public-edition (fork file, D151, ADR 0021 step 6): what the public edition leaves out, rewrites and must never contain.
-// make-public.mjs (the public mirror) and pack-windows.mjs (the core ZIP) both use it, so the mirror and the core ZIP are
-// filtered the same way. This file is part of the public edition (the core's tests read FIVE from it), so every private
-// name and every provider name in it is spelled in parts: the public copy is scanned with these very patterns.
+// public-edition (fork file, D151, ADR 0021 step 6, ADR 0022): what the public edition leaves out, rewrites and must never
+// contain. make-public.mjs (the public mirror) and pack-windows.mjs (the ZIP) both use it, so the mirror and the ZIP are
+// filtered the same way. Since ADR 0022 (D157) the public edition carries every provider and the plugin "3DBE dev" in
+// plugins/dev/; the tripwire for provider names is gone. The tripwire for private names, folders and keys stays, and
+// make-public runs a secret scan (gitleaks) over the copy on top. This file is part of the public edition, so every private
+// name in it is spelled in parts: the public copy is scanned with these very patterns.
 import fs from 'node:fs';
 import path from 'node:path';
 
-// internal: build reports, review books, research notes, mock-ups, the German working papers with paths of one computer,
-// the instructions for the coding agent of this checkout, and the parts of the Windows package made for one person.
-// D152: the decision records and specs (they tell how the providers of 3DBE dev were built), the notes for co-developers and
-// the walk-through of one real paid run (its numbers are a provider's credits) stay in the private repository; nothing in
-// their history is rewritten.
-export const DROP = ['CLAUDE.md', 'docs/dev', 'docs/research', 'docs/reviews', 'docs/mockups', 'docs/de/lesefassung', 'docs/de/ENTWICKLUNG_de.md', 'docs/de/HANDBUCH_de.md',
-  'docs/adr', 'docs/specs', 'docs/de/MITENTWICKLER_de.md', 'docs/de/ABLAUF_de.md',
-  'docs/reviews/ux-review.md', 'docs/specs/ui-inventory.md', 'docs/research/h3-ultra-v3-analyse_de.md', 'tools/pack-extra', 'tools/build-schnellstart.py', 'tools/make-public.mjs',
-  'tools/pack-windows.mjs', 'start-windows-test.cmd'];
+// left out of the public edition, one reason per entry (Masterprompt 4, AK3). A folder takes everything below it.
+export const DROP_WHY = [
+  ['CLAUDE.md', 'the instructions for the coding agent of this checkout, with paths of one computer'],
+  ['docs/dev', 'build reports and working notes of the private repository'],
+  ['docs/research', 'research notes for decisions, not documentation'],
+  ['docs/reviews', 'review books of single releases'],
+  ['docs/mockups', 'mock-ups of screens that were built or dropped'],
+  ['docs/adr', 'decision records: the history of how the money path was built stays private (D152)'],
+  ['docs/specs', 'specs with acceptance criteria and measured runs (D152)'],
+  ['docs/de/lesefassung', 'German reading versions rendered on one computer; they carry its paths'],
+  ['docs/de/ENTWICKLUNG_de.md', 'the German development log with paths of one computer'],
+  ['docs/de/HANDBUCH_de.md', 'the German handbook for one person, with private folders'],
+  ['docs/de/MITENTWICKLER_de.md', 'notes for co-developers of the private repository'],
+  ['docs/de/ABLAUF_de.md', 'the walk-through of one real paid run: its numbers are a provider\'s credits'],
+  ['tools/pack-extra', 'the guide next to the start file: it ships inside the ZIP, not in the repository'],
+  ['tools/build-schnellstart.py', 'builds the German quick start of one person'],
+  ['tools/make-public.mjs', 'writes this copy; it names the private repository'],
+  ['tools/pack-windows.mjs', 'builds the ZIP from tags of the private repositories'],
+  ['start-windows-test.cmd', 'a start file for the tests of the private checkout'],
+  ['plugins/dev/.gitleaksignore', 'merged into the one .gitleaksignore at the root of the copy'],
+  ['plugins/dev/pack-extra', 'the guide next to the start file: it ships inside the ZIP, not in the repository'],
+];
+export const DROP = DROP_WHY.map(([p]) => p);
 const H = 'Hei' + 'ko';
 export const REWRITE = [
   ['docs/de/SCHNELLSTART_de.md', 'Für = ' + H + ' | Von = Christian', 'Für = Einsteiger'],
+  ['plugins/dev/docs/de/SCHNELLSTART_de.md', 'Für = ' + H + ' | Von = Christian', 'Für = Einsteiger'],
 ];
 // D152: the public CHANGELOG starts with the first public version; from the mark on, the history stays private
 export const CUT = [['CHANGELOG.md', '\n## 0.16.1 - ', '\nEarlier versions are in the history of the private repository.\n']];
-// a private person, a private folder, a key: never in the public edition, no exception
-export const TRIPWIRE = new RegExp(['vl Drop' + 'box', H, 'D' + 'örre', 'schneegecko' + '@', 'claude' + '-memory', '_claude_shared' + '_knowledge_' /* D154 */, '\\bgen_[0-9a-f]{8}', '\\bsk-[A-Za-z0-9_-]{20,}', 'BEGIN [A-Z ]*PRIVATE ' + 'KEY'].join('|'));
-// the five providers of the plugin "3DBE dev" (spec-editions AK5); exceptions only from tools/public-allow.txt
+// a private person, a private folder, a key: never in the public edition, no exception. D157: more kinds of keys
+export const TRIPWIRE = new RegExp(['vl Drop' + 'box', H, 'D' + 'örre', 'schneegecko' + '@', 'claude' + '-memory', '_claude_shared' + '_knowledge_' /* D154 */,
+  '\\bgen_[0-9a-f]{8}', '\\bsk-[A-Za-z0-9_-]{20,}', 'BEGIN [A-Z ]*PRIVATE ' + 'KEY',
+  '\\bgh[pousr]_[A-Za-z0-9]{30,}', 'github_' + 'pat_[A-Za-z0-9_]{30,}', '\\bAIza[0-9A-Za-z_-]{35}', '\\bAKIA[0-9A-Z]{16}', '\\bxox[abprs]-[A-Za-z0-9-]{10,}',
+  '\\beyJ[A-Za-z0-9_-]{10,}\\.eyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}'].join('|'));
+// the names of the five providers that came back from "3DBE dev" (ADR 0022): no tripwire any more, the tests use the names
 export const FIVE = new RegExp(['higgs' + 'field', 'top' + 'view', 'mag' + 'nific', 'open' + 'art', 'com' + 'fy'].join('|'), 'i');
 export const TEXT = /\.(m?js|json|jsonl|md|html|css|txt|cmd|py|svg|ya?ml|glsl)$/i;
-export const ALLOW_FILE = 'tools/public-allow.txt';
 
 export const dropped = (rel) => DROP.some((d) => rel === d || rel.startsWith(d + '/'));
 
-// tools/public-allow.txt: one exception per line, "<file> | <exact text> | <reason>"; a line without all three stops
-export function readAllow(root) {
-  const f = path.join(root, ALLOW_FILE); if (!fs.existsSync(f)) return [];
-  return fs.readFileSync(f, 'utf8').split(/\r?\n/).map((l, i) => [l, i + 1]).filter(([l]) => l.trim() && !l.startsWith('#')).map(([l, n]) => {
-    const p = l.split(' | ').map((s) => s.trim());
-    if (p.length !== 3 || p.some((s) => !s)) throw new Error(ALLOW_FILE + ':' + n + ': needs "<file> | <exact text> | <reason>": ' + l);
-    return { file: p[0], text: p[1], reason: p[2], line: n, used: false };
-  });
-}
-
-// hits of one file: the path itself, then every line; allowed texts of this file are taken out before the five are looked for
-export function scan(rel, text, allow) {
+// hits of one file: every line against the tripwire
+export function scan(rel, text) {
   const hits = [];
-  if (FIVE.test(rel)) hits.push(rel + ': file name: ' + rel.match(FIVE)[0]);
   if (text == null) return hits;
-  let five = text;
-  for (const a of allow) if (a.file === rel && five.includes(a.text)) { five = five.split(a.text).join(''); a.used = true; }
-  text.split('\n').forEach((line, i) => { const m = TRIPWIRE.exec(line); if (m) hits.push(rel + ':' + (i + 1) + ': ' + m[0]); });
-  five.split('\n').forEach((line, i) => { const m = FIVE.exec(line); if (m) hits.push(rel + ':' + (i + 1) + ': ' + m[0]); });
+  text.split('\n').forEach((line, i) => { const m = TRIPWIRE.exec(line); if (m) hits.push(rel + ':' + (i + 1) + ': ' + m[0].slice(0, 24)); });
   return hits;
 }
 
 // filters a tree in place: removes what the public edition leaves out, applies the rewrites, scans what stays.
-// dir holds the files of rels (paths with "/"); allow is read from the tree before anything is removed.
+// dir holds the files of rels (paths with "/").
 export function filterTree(dir, rels) {
-  const allow = readAllow(dir), kept = [], left = [], hits = [];
+  const kept = [], left = [], hits = [];
   for (const rel of rels) {
     const f = path.join(dir, rel);
     if (dropped(rel)) { left.push(rel); fs.rmSync(f, { force: true }); continue; }
@@ -65,8 +70,17 @@ export function filterTree(dir, rels) {
       for (const [file, a, b] of REWRITE) if (file === rel) { if (!s.includes(a)) throw new Error('rewrite not found: ' + file + ': ' + a); s = s.split(a).join(b); fs.writeFileSync(f, s); }
       for (const [file, mark, tail] of CUT) if (file === rel) { const i = s.indexOf(mark); if (i < 0) throw new Error('cut mark not found: ' + file + ': ' + mark.trim()); s = s.slice(0, i) + tail; fs.writeFileSync(f, s); }
     }
-    hits.push(...scan(rel, s, allow)); kept.push(rel);
+    hits.push(...scan(rel, s)); kept.push(rel);
   }
   for (const d of DROP) fs.rmSync(path.join(dir, d), { recursive: true, force: true });
-  return { kept, left, hits, unused: allow.filter((a) => !a.used) };
+  return { kept, left, hits };
+}
+
+// D157: the secret scan over a finished copy (gitleaks, no git history: the copy has none). ignore = fingerprints of known
+// test placeholders ("<file>:<rule>:<line>"), written to <dir>/.gitleaksignore. Returns { ok, out }; a missing gitleaks stops.
+export function secretScan(dir, spawnSync) {
+  // run inside the copy: the fingerprints carry paths relative to it, like the lines of .gitleaksignore
+  const r = spawnSync('gitleaks', ['detect', '--no-git', '--source', '.', '--redact', '--no-banner', '--exit-code', '1', '--gitleaks-ignore-path', '.gitleaksignore'], { cwd: dir, encoding: 'utf8' });
+  if (r.error) return { ok: false, out: 'gitleaks is not installed or does not start (' + r.error.code + '): the secret scan is required' };
+  return { ok: r.status === 0, out: (r.stdout + r.stderr).trim() };
 }
